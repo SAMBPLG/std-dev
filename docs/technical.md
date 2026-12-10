@@ -39,6 +39,15 @@ MCP server project didefinisikan di `.mcp.json` (root repo) dan ikut di-commit, 
 | Server | Fungsi | Variabel env |
 |---|---|---|
 | `context7` | Dokumentasi library terbaru | - |
+| `dbhub` | Query dan lihat skema database dev/test | `DATABASE_URL_DEV` |
+
+### DBHub (database)
+
+- Konfigurasi di `dbhub.toml` (root repo): satu source `dev` dari `${DATABASE_URL_DEV}`, tool `execute_sql` dengan `readonly = true`, dan `search_objects`. Versi paket dikunci di `.mcp.json` (`@bytebase/dbhub@2.2.0`), naikkan versinya dengan sengaja.
+- `readonly = true` hanya guardrail. Selalu pakai **user database read-only** ke **DB dev/test**, tidak pernah production.
+- `DATABASE_URL_DEV` wajib ter-set di environment. Kalau belum, DBHub menolak start (terlihat di `/mcp`).
+- Dialek lain (mysql, mariadb, sqlserver, sqlite) cukup ganti format DSN-nya.
+- Project tanpa database: hapus `dbhub` dari `.mcp.json`, `enabledMcpjsonServers`, dan `permissions.allow`, serta hapus `dbhub.toml`.
 
 ### Menambah server
 
@@ -73,3 +82,15 @@ Alternatif lewat CLI: `claude mcp add --scope project <nama> -- <perintah>`.
 
 - `/mcp` di Claude Code untuk melihat status dan login server.
 - Saat pertama membuka project, Claude Code meminta persetujuan memakai server dari `.mcp.json`. Setujui hanya kalau sudah diperiksa.
+
+## Alat tambahan
+
+| Alat | Cakupan | Keterangan |
+|---|---|---|
+| caveman (`JuliusBrussee/caveman`) | Plugin, project | Balasan Claude diringkas. Berlaku untuk semua balasan di project ini |
+| ponytail (`DietrichGebert/ponytail`) | Plugin, project | Claude menulis kode lebih sedikit. Menambah `/ponytail-review`, `/ponytail-audit` |
+| rtk (`rtk-ai/rtk`) | Mesin developer | Binary + hook global (`rtk init -g`). Cek dengan `rtk gain` |
+
+- Plugin didaftarkan di `.claude/settings.json` (`extraKnownMarketplaces` dan `enabledPlugins`). Developer yang tidak mau memakainya cukup menonaktifkannya di `settings.local.json`.
+- rtk menulis ulang command shell (misalnya `git status` jadi `rtk git status`). Kalau aturan permission di `settings.json` tidak cocok dengan command hasil tulis ulang, Claude Code bisa meminta konfirmasi lagi. Kalau ini terjadi, sesuaikan aturannya.
+- Nama paket `rtk` ada dua di dunia open source. Pastikan `rtk gain` menampilkan dashboard penghematan, bukan error.

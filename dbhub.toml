@@ -1,0 +1,19 @@
+# Konfigurasi DBHub (MCP server database). Dibaca lewat `--config ./dbhub.toml` di .mcp.json.
+# Aturan: hanya DB dev/test, dan pakai user database read-only (least privilege).
+# `readonly = true` hanya guardrail, bukan batas izin. Batas sebenarnya ada di user database.
+# DSN diambil dari environment shell, jangan tulis password di sini.
+# Contoh DSN: postgres://readonly_user:password@localhost:5432/dbname_dev
+# Dialek lain (mysql, mariadb, sqlserver, sqlite) memakai format DSN masing-masing.
+
+[[sources]]
+id = "dev"
+dsn = "${DATABASE_URL_DEV}"
+
+[[tools]]
+name = "execute_sql"
+source = "dev"
+readonly = true
+
+[[tools]]
+name = "search_objects"
+source = "dev"

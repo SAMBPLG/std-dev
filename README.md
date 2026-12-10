@@ -22,7 +22,10 @@ Syarat: project adalah git repo, dan Claude Code sudah terpasang.
 | `.claude/commands/` | `/fitur`, `/pr`, `/commit`, `/push-main` |
 | `.claude/agents/` | `code-reviewer`, `tester` (model Sonnet) |
 | `.claude/settings.json` | Permission bersama: blok `.env`, `--force`, `reset --hard`; push selalu minta konfirmasi |
-| `.mcp.json` | MCP server standar tim |
+| `.mcp.json` | MCP server standar tim: `context7` dan `dbhub` (database) |
+| `dbhub.toml` | Konfigurasi DBHub: DB dev/test, `execute_sql` read-only |
+| Plugin `caveman` dan `ponytail` | Didaftarkan di `settings.json`. caveman: balasan ringkas. ponytail: kode lebih sedikit, plus command review/audit |
+| `rtk` | Dipasang di mesin developer (butuh persetujuan): memadatkan output command shell |
 | `.env.example` | Template variabel untuk `${VAR}` di MCP |
 | `.gitignore` | Menambah `.env*` dan `settings.local.json` |
 | `CLAUDE.md` | Perintah project, konvensi, jebakan |
@@ -49,7 +52,7 @@ Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch 
 1. Periksa perubahan dengan `git diff`, lalu `/commit` atau `/pr`.
 2. Restart Claude Code supaya command, agent, dan settings terbaca.
 3. Jalankan `/mcp` dan setujui server dari `.mcp.json` setelah diperiksa.
-4. Export variabel dari `.env` ke shell sebelum menjalankan `claude` (Claude Code tidak membaca `.env` otomatis). Detail di section MCP `docs/technical.md`.
+4. Buat user database read-only untuk DB dev/test, isi `DATABASE_URL_DEV` di `.env`, lalu export variabel dari `.env` ke shell sebelum menjalankan `claude` (Claude Code tidak membaca `.env` otomatis). Detail di section MCP `docs/technical.md`.
 5. Lengkapi bagian `<...>` di `CLAUDE.md` yang belum bisa diisi otomatis. Verifikasi aturan bisnis bertanda `[DRAFT]` di `docs/business.md`, lalu hapus tandanya kalau sudah benar.
 
 ## Update standar
