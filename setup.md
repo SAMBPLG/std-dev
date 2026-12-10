@@ -50,6 +50,12 @@ Sebelum menyalin, baca project dan catat:
 - Struktur folder utama dan fungsinya.
 - Nama dan deskripsi project (README, manifest).
 - Apakah `CLAUDE.md`, `docs/`, `.claude/`, `.mcp.json`, `.gitignore` sudah ada.
+- Modul/domain: entry point, route/controller, model/skema/migrasi, service, job/queue, integrasi eksternal (HTTP client, SDK), dan test.
+- Aturan yang tertanam di kode: validasi, constraint database, transisi status, perhitungan, hak akses.
+- Pola yang konsisten: penamaan, struktur folder, error handling, pola test, konfigurasi CI.
+- Nama variabel environment yang dipakai (**hanya namanya, jangan baca atau salin nilainya**; jangan buka `.env`).
+
+Kalau repo besar, delegasikan penelusuran per modul ke subagent (misalnya Explore) supaya konteks tidak penuh, lalu gabungkan hasilnya. Untuk project berisi banyak modul, mulai dari modul yang paling banyak dipakai atau paling banyak berubah.
 
 ## 3. Pasang file (aturan merge)
 
@@ -61,7 +67,7 @@ Sebelum menyalin, baca project dan catat:
 | `.env.example` | Salin | Tambahkan baris yang belum ada |
 | `.gitignore` | Salin | Tambahkan baris yang belum ada |
 | `CLAUDE.md` | Salin lalu isi (langkah 4) | Jangan timpa. Tambahkan hanya section yang belum ada (Perintah, Dokumentasi, Konvensi, Alur kerja, Jebakan). Isi yang sudah ada tetap |
-| `docs/business.md` | Salin | Jangan ubah |
+| `docs/business.md` | Salin lalu isi draft aturan dari kode (langkah 4) | Jangan ubah |
 | `docs/technical.md` | Salin, lalu isi modul dari kode nyata | Jangan timpa. Tambahkan section `## MCP` bila belum ada |
 
 Setelah selesai, tulis `.claude/standar-dev.json`:
@@ -71,10 +77,21 @@ Setelah selesai, tulis `.claude/standar-dev.json`:
 
 ## 4. Sesuaikan ke project
 
-1. **`CLAUDE.md`**: isi nama, deskripsi, tabel perintah (dari langkah 2), dan "Struktur kode" dari struktur folder nyata. Konvensi kode: ambil dari config linter/formatter yang ada.
+Tujuannya: `CLAUDE.md` dan `docs/` yang dihasilkan berisi fakta project ini, bukan template kosong. Setiap isi harus bisa ditelusuri ke kode atau config. Yang tidak ada buktinya jangan ditulis. Aturan merge di langkah 3 tetap berlaku: hanya isi file/section yang baru atau kosong.
+
+1. **`CLAUDE.md`** (ringkas, kira-kira di bawah 100 baris):
+   - Nama dan deskripsi 1–2 kalimat.
+   - Tabel perintah dari langkah 2.
+   - "Struktur kode": folder nyata beserta fungsinya.
+   - "Konvensi": dari linter/formatter/tsconfig/editorconfig, plus pola konsisten yang ditemukan di kode (penamaan, error handling, pola test).
+   - "Jebakan" awal: hal yang tidak jelas dan terbukti dari kode atau config, misalnya variabel env wajib (nama saja), langkah setup khusus, file hasil generate yang tidak boleh diedit tangan.
 2. **`.claude/settings.json`**: ganti entri `Bash(npm ...)` sesuai package manager dan perintah test/lint project (misalnya `pnpm`, `pytest`, `go test`, `composer`). Hapus entri `npm` kalau tidak dipakai.
-3. **`docs/technical.md`**: isi "Peta modul" dan satu section per modul dari struktur kode nyata (lokasi, tabel/model utama, service utama, cara test). Hanya fakta yang bisa dibuktikan dari kode.
-4. **`docs/business.md`**: jangan mengarang aturan bisnis dan ID `BR-...`. Biarkan template, lalu tanyakan ke developer apakah mau mengisi aturan sekarang.
+3. **`docs/technical.md`**: isi "Peta modul" (relasi antar modul dari import/pemakaian nyata) dan satu section per modul: lokasi kode, tabel/model utama dan kolom penting (dari skema/migrasi/ORM), service utama, integrasi eksternal, cara test, catatan teknis yang tidak jelas dari kode.
+4. **`docs/business.md`** (hanya kalau file ini baru/masih template): tulis **draft** aturan bisnis yang punya bukti di kode, yaitu validasi, constraint, transisi status, rumus perhitungan, dan hak akses yang penting.
+   - Pakai format template dan ID `BR-<MODUL>-<NN>`. Isi "Kode terkait" dengan `path:baris`.
+   - Beri tanda `[DRAFT]` di judul setiap aturan. Jangan mengarang aturan yang tidak ada di kode, dan jangan menebak alasan bisnisnya: tulis apa yang dilakukan kode.
+   - Batasi pada aturan yang paling penting, maksimal sekitar 10 per modul.
+   - Developer yang menghapus tanda `[DRAFT]` setelah memverifikasi. Daftarkan semua draft di laporan akhir.
 5. Placeholder `<...>` yang tidak bisa dipastikan dari kode: tinggalkan, dan daftarkan di laporan akhir.
 
 ## 5. Verifikasi
@@ -91,6 +108,7 @@ Singkat, format ini:
 Terpasang: <daftar file baru>
 Digabung:  <file yang di-merge, dan apa yang ditambah>
 Dilewati:  <file yang sudah ada dan dipertahankan>
+Draft aturan bisnis: <daftar BR-... bertanda [DRAFT] yang perlu diverifikasi developer>
 Perlu diisi manual: <placeholder/bagian yang belum bisa dipastikan>
 Langkah berikut:
 1. Periksa perubahan dengan git diff, lalu jalankan /commit atau /pr.

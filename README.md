@@ -50,7 +50,7 @@ Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch 
 2. Restart Claude Code supaya command, agent, dan settings terbaca.
 3. Jalankan `/mcp` dan setujui server dari `.mcp.json` setelah diperiksa.
 4. Export variabel dari `.env` ke shell sebelum menjalankan `claude` (Claude Code tidak membaca `.env` otomatis). Detail di section MCP `docs/technical.md`.
-5. Lengkapi bagian `<...>` di `CLAUDE.md` yang belum bisa diisi otomatis, dan aturan bisnis di `docs/business.md`.
+5. Lengkapi bagian `<...>` di `CLAUDE.md` yang belum bisa diisi otomatis. Verifikasi aturan bisnis bertanda `[DRAFT]` di `docs/business.md`, lalu hapus tandanya kalau sudah benar.
 
 ## Update standar
 
