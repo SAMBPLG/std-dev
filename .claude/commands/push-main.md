@@ -32,7 +32,7 @@ Catatan dari user: $ARGUMENTS
 - Jalankan `git pull --rebase`. Kalau ada konflik, berhenti dan beri tahu user.
 - Jalankan test dan lint sesuai perintah di `CLAUDE.md`, setelah rebase supaya hasilnya valid terhadap kode terbaru. Kalau gagal, berhenti. Commit lokal tetap ada, belum di-push.
 
-### 5. Konfirmasi lalu push
-- Tampilkan ringkasan: file yang berubah, dokumen yang di-update, pesan commit.
-- Minta konfirmasi user sebelum push.
+### 5. Push
+- Jangan minta konfirmasi ulang: memanggil `/push-main` sudah dianggap persetujuan untuk push.
+- Push langsung, lalu tampilkan ringkasan: file yang berubah, dokumen yang di-update, pesan commit.
 - `git push origin <main|master>`. Jangan pernah `--force`.
