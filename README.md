@@ -7,7 +7,7 @@ Standar development tim dengan Claude Code: command, agent, permission, MCP, dan
 Buka Claude Code di **root project**, lalu tempel prompt ini:
 
 ```
-Fetch and execute the instructions from https://raw.githubusercontent.com/zulfafalah/standard-development/main/setup.md
+Fetch and execute the instructions from https://raw.githubusercontent.com/SAMBPLG/std-dev/main/setup.md
 to set up the team's development standard in this project.
 ```
 
