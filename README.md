@@ -15,6 +15,8 @@ Claude akan mempelajari project kamu (stack, perintah test/lint, struktur folder
 
 Syarat: project adalah git repo, dan Claude Code sudah terpasang.
 
+**Chat claude.ai**: tempel prompt yang sama. Karena chat tidak punya akses ke repo, Claude akan menanyakan isi manifest (`package.json` dll.), perintah test/lint, dan database, lalu memberi `std-dev.zip` untuk diekstrak di root project. Setelah itu jalankan prompt yang sama di Claude Code lokal supaya `CLAUDE.md` dan `docs/` diisi dari kode. Aktifkan web search/fetch di chat supaya file template bisa diambil.
+
 ## Yang terpasang
 
 | File | Fungsi |
@@ -73,5 +75,5 @@ Prompt install juga otomatis masuk mode update kalau `.claude/standar-dev.json` 
 ## Untuk maintainer repo ini
 
 - Edit file template langsung di repo ini, lalu push ke `main`. Developer mendapat versi terbaru saat menjalankan ulang prompt.
-- File yang disalin ke project dan urutan langkahnya ada di [setup.md](setup.md). Tambah file template baru → tambahkan juga ke daftar di `setup.md`. Rename atau hapus file template → tambahkan ke tabel "File lama yang sudah diganti" di `setup.md` supaya project lama membersihkannya saat update.
+- File yang disalin ke project dan urutan langkahnya ada di [setup.md](setup.md). Tambah file template baru → tambahkan URL lengkapnya ke daftar di `setup.md` (chat claude.ai hanya bisa fetch URL yang tertulis utuh). Rename atau hapus file template → tambahkan ke tabel "File lama yang sudah diganti" di `setup.md` supaya project lama membersihkannya saat update.
 - Repo harus **publik** supaya raw URL bisa di-fetch tanpa login.

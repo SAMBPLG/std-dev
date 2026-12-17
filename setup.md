@@ -19,47 +19,51 @@ Prinsip: **jangan menimpa pekerjaan yang sudah ada**, jangan mengarang isi, jang
 
 ## 0. Syarat
 
+- **Chat claude.ai** (bukan Claude Code; tidak ada akses ke folder dan git project developer): jangan berhenti karena bukan git repo. Ikuti section **Lingkungan chat** saja, bukan langkah di bawah.
 - Working directory harus root sebuah project git. Kalau bukan git repo, beri tahu developer dan berhenti.
 - Kalau working directory adalah repo template ini sendiri, berhenti.
-- Ambil file template satu per satu dengan fetch dari basis URL di atas, sesuai daftar di langkah 1. Jangan menulis file sementara di dalam project. Kalau ada file yang gagal di-fetch (404/jaringan), berhenti dan laporkan file mana, jangan lanjut setengah-setengah.
+- Ambil file template satu per satu dengan fetch, memakai URL lengkap di daftar langkah 1. Jangan menulis file sementara di dalam project. Kalau ada file yang gagal di-fetch (404/jaringan), berhenti dan laporkan file mana, jangan lanjut setengah-setengah.
+- Kalau tool fetch tidak tersedia atau gagal, ambil file dengan `curl -fsSL <URL>`. Jangan simpan ke file sementara di dalam project.
 - Tentukan mode:
   - **Update**: prompt developer meminta update, atau `.claude/standar-dev.json` sudah ada. Ikuti section **Mode update** di bawah, bukan langkah 1–7.
   - **Install**: selain itu. Ikuti langkah 1–7. Kalau prompt meminta update tapi `.claude/standar-dev.json` dan file standar (misalnya `.claude/commands/commit.md`) tidak ada, beri tahu developer bahwa project belum pernah di-setup, lalu tanya apakah mau install.
 
 ## 1. Daftar file template
 
+Path file di project = bagian URL setelah `.../main/`.
+
 ```
-.claude/commands/commit.md
-.claude/commands/pilot.md
-.claude/commands/pr.md
-.claude/commands/push-main.md
-.claude/agents/business-analyst.md
-.claude/agents/product-manager.md
-.claude/agents/ui-ux-designer.md
-.claude/agents/frontend-engineer.md
-.claude/agents/backend-engineer.md
-.claude/agents/qa-reviewer.md
-.claude/skills/analisis-bisnis/SKILL.md
-.claude/skills/grill-me/SKILL.md
-.claude/skills/perencanaan-produk/SKILL.md
-.claude/skills/desain-ui-ux/SKILL.md
-.claude/skills/frontend/SKILL.md
-.claude/skills/backend/SKILL.md
-.claude/skills/qa-review/SKILL.md
-.claude/skills/webapp-testing/SKILL.md
-.claude/skills/webapp-testing/LICENSE.txt
-.claude/skills/webapp-testing/scripts/with_server.py
-.claude/skills/webapp-testing/examples/console_logging.py
-.claude/skills/webapp-testing/examples/element_discovery.py
-.claude/skills/webapp-testing/examples/static_html_automation.py
-.claude/settings.json
-.mcp.json
-dbhub.toml
-.env.example
-.gitignore
-CLAUDE.md
-docs/business.md
-docs/technical.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/commit.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pilot.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pr.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/push-main.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/business-analyst.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/product-manager.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/ui-ux-designer.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/frontend-engineer.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/backend-engineer.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/qa-reviewer.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/analisis-bisnis/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/grill-me/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/perencanaan-produk/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/desain-ui-ux/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/frontend/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/backend/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/qa-review/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/LICENSE.txt
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/scripts/with_server.py
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/examples/console_logging.py
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/examples/element_discovery.py
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/examples/static_html_automation.py
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/settings.json
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.mcp.json
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/dbhub.toml
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.env.example
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.gitignore
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/CLAUDE.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/docs/business.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/docs/technical.md
 ```
 
 File lain di repo template (termasuk `setup.md` ini) **tidak** disalin. Folder `docs/` hanya boleh berisi `business.md` dan `technical.md`.
@@ -80,6 +84,8 @@ Sebelum menyalin, baca project dan catat:
 Kalau repo besar, delegasikan penelusuran per modul ke subagent (misalnya Explore) supaya konteks tidak penuh, lalu gabungkan hasilnya. Untuk project berisi banyak modul, mulai dari modul yang paling banyak dipakai atau paling banyak berubah.
 
 ## 3. Pasang file (aturan merge)
+
+File yang isinya masih sama persis dengan template (misalnya hasil dari lingkungan chat) diperlakukan sebagai **belum ada**.
 
 | File | Kalau belum ada | Kalau sudah ada |
 |---|---|---|
@@ -194,6 +200,32 @@ Project sudah pernah di-setup dan ingin menerima perubahan standar terbaru. Isi 
 6. **Jangan** jalankan ulang langkah 2 dan 4 (pelajari project, isi `CLAUDE.md`/`docs/`). Pengecualian: section `CLAUDE.md` yang belum ada, tambahkan seperti aturan langkah 3.
 7. **Alat tambahan**: jalankan langkah 5 hanya untuk alat yang belum terpasang. Alat yang dulu ditolak developer: tanya sekali lagi, kalau ditolak lagi lewati.
 8. **Verifikasi** seperti langkah 6, lalu perbarui `updatedAt` di `.claude/standar-dev.json` (buat file itu kalau belum ada, dengan `installedAt` diisi "unknown").
+
+## Lingkungan chat
+
+Berlaku di chat claude.ai. Kamu tidak bisa membaca atau menulis project developer, jadi tugasmu menyiapkan file untuk dipasang developer sendiri.
+
+1. Jelaskan singkat batasan ini ke developer.
+2. Tanyakan sekaligus dalam satu pesan:
+   - Isi manifest project (`package.json`, `pyproject.toml`, `composer.json`, `go.mod`, dll.): tempel atau lampirkan.
+   - Perintah test (semua dan satu file) dan lint kalau tidak terlihat dari manifest.
+   - Pakai database? Dialeknya apa (postgres, mysql, mariadb, sqlserver, sqlite)?
+   - Project sudah punya `CLAUDE.md`, `.claude/`, `.mcp.json`, atau `docs/`? Kalau sudah, sarankan memakai prompt ini di Claude Code lokal saja (perlu merge), lalu berhenti kecuali developer tetap ingin lanjut.
+3. Fetch semua URL di langkah 1. Kalau fetch tidak tersedia, minta developer mengaktifkan web search/fetch di chat. Kalau tetap gagal, berhenti dan laporkan.
+4. Sesuaikan dari jawaban developer saja (jangan mengarang):
+   - `CLAUDE.md`: nama, deskripsi, tabel perintah. Section lain biarkan placeholder `<...>`.
+   - `.claude/settings.json`: entri `Bash(...)` sesuai package manager dan perintah test/lint.
+   - DBHub: ikuti langkah 4 butir 5 (sesuaikan dialek, atau buang dbhub kalau tanpa database).
+   - `docs/business.md` dan `docs/technical.md`: biarkan template, karena butuh membaca kode.
+   - Jangan buat `.claude/standar-dev.json`.
+5. Berikan hasilnya: kalau bisa membuat file, satu `std-dev.zip` berisi semua file dengan path yang benar; kalau tidak, satu blok kode per file dengan path-nya sebagai judul.
+6. Akhiri dengan:
+   ```
+   Langkah berikut:
+   1. Ekstrak zip di root project (atau buat file sesuai path). Jangan timpa file yang sudah ada.
+   2. Buka Claude Code di root project, tempel prompt yang sama supaya CLAUDE.md dan docs/ diisi dari kode, plus pemasangan rtk dan Playwright.
+   3. Periksa git diff, lalu /commit atau /pr.
+   ```
 
 ### File lama yang sudah diganti
 
