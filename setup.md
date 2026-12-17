@@ -15,6 +15,8 @@ Kamu agent yang memasang standar development tim ke project yang sedang terbuka 
 
 Basis URL template: `https://raw.githubusercontent.com/SAMBPLG/std-dev/main/`.
 
+Bahasa: semua pesan ke developer (pertanyaan, laporan, peringatan) **selalu dalam Bahasa Indonesia**, apa pun bahasa prompt-nya. Istilah teknis dan nama file tetap apa adanya.
+
 Prinsip: **jangan menimpa pekerjaan yang sudah ada**, jangan mengarang isi, jangan commit atau push. Kalau ragu, tanya developer.
 
 ## 0. Syarat
