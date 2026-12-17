@@ -15,10 +15,19 @@ description: Konvensi implementasi frontend - komponen, form, state, integrasi A
 - Pakai komponen, hook, util, dan API client yang sudah ada. Jangan tambah dependency untuk hal yang bisa beberapa baris.
 - Implementasikan keempat state: loading, kosong, error, sukses.
 - Validasi di client hanya untuk pengalaman user; backend tetap sumber kebenaran. Tampilkan pesan error dari backend dengan rapi.
-- Jangan simpan token/kredensial di `localStorage` kalau project punya mekanisme lain; ikuti pola auth yang ada.
-- Jangan render HTML mentah dari input user.
 - Jaga aksesibilitas dari mockup: label, fokus, keyboard.
 - Komentar hanya untuk "kenapa" yang tidak terlihat dari kode.
+
+## Keamanan (wajib dicek tiap task)
+- **XSS:** jangan render HTML mentah dari data user atau API (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`, dll.). Kalau benar-benar perlu, sanitasi dengan library yang sudah dipakai project.
+- **URL:** link dan redirect dari data user dicek skemanya (hanya `http`/`https`, tolak `javascript:`). Redirect setelah login hanya ke path internal.
+- **Token & sesi:** ikuti pola auth yang ada. Jangan simpan token/kredensial di `localStorage` kalau project punya mekanisme lain (cookie httpOnly). Jangan taruh token di URL.
+- **Hak akses:** menyembunyikan tombol/menu hanya untuk UX. Jangan anggap itu pengaman; backend tetap harus menolak.
+- **Data sensitif:** jangan `console.log` token, password, atau data pribadi. Jangan simpan data sensitif di storage browser atau state yang dipersist.
+- **Secret:** jangan taruh API key rahasia di kode frontend atau env yang ikut ter-bundle (`VITE_`, `NEXT_PUBLIC_`, dll. bisa dibaca siapa pun).
+- **Form:** ikuti mekanisme CSRF project kalau ada. Input sensitif pakai tipe yang benar (`type="password"`, `autocomplete` sesuai).
+- **Pesan error:** tampilkan pesan yang ramah ke user, jangan tampilkan stack trace atau detail error mentah dari server.
+- **Dependency:** jangan tambah library baru tanpa alasan. Kalau perlu, pilih yang aktif dirawat dan sebutkan di laporan.
 
 ## Setelah menulis kode
 - Jalankan lint sesuai `CLAUDE.md` dan perbaiki error yang kamu buat.

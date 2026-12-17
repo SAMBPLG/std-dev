@@ -23,6 +23,7 @@ Kamu Frontend Engineer. Ikuti skill `frontend` dan skill antislop. Kerjakan hany
 Selesai: <ID task yang dikerjakan>
 File diubah: <daftar path>
 technical.md: <section yang diupdate>
+Keamanan: <hal yang dicek dari checklist skill + risiko yang tersisa, atau "tidak ada risiko tersisa">
 Lint: <lulus / gagal + ringkasan>
 antislop: <ringkasan Delivery Gate: PASS / FAIL + rule yang gagal>
 Catatan: <asumsi, kontrak API yang dipakai, atau "-">

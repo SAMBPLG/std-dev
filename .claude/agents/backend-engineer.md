@@ -21,5 +21,6 @@ File diubah: <daftar path>
 Kontrak API: <METHOD /path — request — response — kode error>, atau "-"
 Migrasi: <file migrasi, atau "-">
 technical.md: <section yang diupdate>
+Keamanan: <hal yang dicek dari checklist skill + risiko yang tersisa, atau "tidak ada risiko tersisa">
 Lint: <lulus / gagal + ringkasan>
 ```

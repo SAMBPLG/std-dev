@@ -12,15 +12,25 @@ description: Konvensi implementasi backend - route/API, service, query dan migra
 4. Untuk struktur tabel, cek skema/migrasi di kode atau MCP `dbhub` (read-only, DB dev).
 
 ## Aturan
-- Validasi semua input di batas sistem (request, job, webhook). Tolak dengan kode dan pesan error yang konsisten dengan endpoint lain.
-- Cek hak akses di server untuk setiap aksi, bukan hanya di UI.
-- Query pakai parameter/ORM, jangan string concatenation dengan input user.
 - Operasi yang menulis lebih dari satu tabel pakai transaksi.
 - Setiap aturan `BR-...` diterapkan di satu tempat (service), bukan diduplikasi di banyak route.
 - Migrasi: bisa di-rollback kalau framework mendukung; jangan menghapus kolom/data tanpa disebut di rencana.
 - Perhatikan N+1 query dan query tanpa index pada tabel besar.
-- Jangan log kredensial, token, atau data pribadi.
 - Perubahan kontrak API yang dipakai modul/client lain: cari pemakainya dengan Grep dan laporkan.
+
+## Keamanan (wajib dicek tiap task)
+- **Input:** validasi semua input di batas sistem (request, query param, header, file upload, job, webhook): tipe, panjang, format, rentang, whitelist nilai enum. Tolak dengan kode dan pesan error yang konsisten dengan endpoint lain.
+- **Autentikasi:** endpoint baru wajib lewat middleware auth yang sudah ada. Endpoint publik hanya kalau disebut di BRD.
+- **Otorisasi:** cek hak akses di server untuk setiap aksi, bukan hanya di UI. Cek kepemilikan data (IDOR): user hanya boleh membaca/mengubah data miliknya atau sesuai role, jangan percaya ID dari request.
+- **Mass assignment:** jangan simpan body request mentah ke model. Ambil field yang diizinkan saja (role, status, harga, owner tidak boleh dari input user kecuali memang hak user itu).
+- **Injeksi:** query pakai parameter/ORM, jangan string concatenation dengan input user. Hal yang sama untuk perintah shell, path file, dan template.
+- **File & URL:** upload dibatasi tipe dan ukuran, nama file tidak dipakai mentah sebagai path. Request ke URL dari input user (SSRF) hanya ke host yang di-whitelist.
+- **Secret:** kredensial dan key dari environment/config, tidak di-hardcode, tidak di-commit. Jangan log kredensial, token, password, atau data pribadi.
+- **Response:** jangan kirim field sensitif (password hash, token, data internal) dan jangan bocorkan stack trace atau pesan error database ke client.
+- **Abuse:** endpoint login, OTP, kirim email/SMS, dan operasi mahal perlu rate limit kalau project punya mekanismenya.
+- **Dependency:** jangan tambah library baru tanpa alasan. Kalau perlu, pilih yang aktif dirawat dan sebutkan di laporan.
+
+Ragu apakah sesuatu aman: pilih yang lebih ketat dan tulis di laporan.
 
 ## Setelah menulis kode
 - Jalankan lint sesuai `CLAUDE.md` dan perbaiki error yang kamu buat.
