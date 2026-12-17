@@ -20,7 +20,9 @@ Prinsip: **jangan menimpa pekerjaan yang sudah ada**, jangan mengarang isi, jang
 ## 0. Syarat
 
 - **Chat claude.ai** (bukan Claude Code; tidak ada akses ke folder dan git project developer): jangan berhenti karena bukan git repo. Ikuti section **Lingkungan chat** saja, bukan langkah di bawah.
-- Working directory harus root sebuah project git. Kalau bukan git repo, beri tahu developer dan berhenti.
+- Working directory harus root sebuah project. Git repo tidak wajib:
+  - Folder **kosong** (project baru, termasuk dari Claude Desktop tab Code): lanjut tanpa `git init`. Jangan menjalankan `git init` kecuali developer memintanya. Karena belum ada kode, langkah 2 dan 4 tidak punya bukti untuk diisi: salin file standar apa adanya, tinggalkan placeholder `<...>` di `CLAUDE.md` dan `docs/`, jangan mengarang stack, perintah, atau aturan bisnis, dan sarankan developer menjalankan prompt yang sama lagi (mode update) setelah ada kode. Ingatkan bahwa `/commit`, `/pr`, dan `/push-main` baru bisa dipakai setelah `git init`.
+  - Folder berisi file tapi bukan git repo: lanjut juga, dan ingatkan hal yang sama soal `/commit`, `/pr`, `/push-main`.
 - Kalau working directory adalah repo template ini sendiri, berhenti.
 - Ambil file template satu per satu dengan fetch, memakai URL lengkap di daftar langkah 1. Jangan menulis file sementara di dalam project. Kalau ada file yang gagal di-fetch (404/jaringan), berhenti dan laporkan file mana, jangan lanjut setengah-setengah.
 - Kalau tool fetch tidak tersedia atau gagal, ambil file dengan `curl -fsSL <URL>`. Jangan simpan ke file sementara di dalam project.

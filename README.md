@@ -15,7 +15,9 @@ Claude membaca `setup.md` lalu menentukan sendiri mode-nya: **install** kalau pr
 
 Mode install: Claude akan mempelajari project kamu (stack, perintah test/lint, struktur folder), memasang file standar, lalu melapor. Claude **tidak** melakukan commit atau push. Periksa dulu dengan `git diff`.
 
-Syarat: project adalah git repo, dan Claude Code sudah terpasang.
+Syarat: Claude Code sudah terpasang. Git repo tidak wajib.
+
+**Claude Desktop (tab Code) dengan folder kosong**: bisa. Tab Code menjalankan Claude Code, jadi command, agent, skill, dan MCP bekerja sama. Pilih folder project kosong dan tempel prompt yang sama. Tanpa `git init`. Karena belum ada kode, `CLAUDE.md` dan `docs/` dibiarkan berisi placeholder. Jalankan prompt yang sama lagi setelah ada kode supaya terisi. `/commit`, `/pr`, dan `/push-main` baru bisa dipakai setelah kamu menjalankan `git init`.
 
 **Chat claude.ai**: tempel prompt yang sama. Karena chat tidak punya akses ke repo, Claude akan menanyakan isi manifest (`package.json` dll.), perintah test/lint, dan database, lalu memberi `std-dev.zip` untuk diekstrak di root project. Setelah itu jalankan prompt yang sama di Claude Code lokal supaya `CLAUDE.md` dan `docs/` diisi dari kode. Aktifkan web search/fetch di chat supaya file template bisa diambil.
 
