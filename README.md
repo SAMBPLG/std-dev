@@ -49,7 +49,27 @@ File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kam
 | Commit lokal saja | `/commit` |
 | Perubahan kecil langsung ke main/master, tanpa PR | `/push-main` |
 
-`/pilot`: analisis (`business-analyst`), rencana (`product-manager`, `ui-ux-designer` bila ada UI), lalu **menunggu persetujuanmu**, implementasi (`backend-engineer`, `frontend-engineer`), dan QA + review (`qa-reviewer`).
+## Workflow agent (`/pilot`)
+
+```
+BA → PM → (UI/UX) → [persetujuan kamu] → BE → FE → QA → ringkasan
+```
+
+| # | Agent | Tugas | Output | Akses |
+|---|---|---|---|---|
+| 1 | `business-analyst` | Tanya kamu satu per satu sampai tidak ada cabang terbuka, lalu tulis aturan `BR-...` | Kebutuhan, ID `BR-...`, pertanyaan terbuka | Tulis `docs/business.md` saja |
+| 2 | `product-manager` | Pecah jadi scope dan task `[BE]`/`[FE]`/`[UI]` berurutan, plus acceptance criteria Given/When/Then | Scope, task, AC, risiko | Read-only |
+| 3 | `ui-ux-designer` | Hanya kalau ada task `[UI]`: rancang alur, state, validasi, komponen yang dipakai ulang | Spesifikasi UI untuk FE | Read-only |
+| - | **Kamu** | Setujui rencana. Tanpa persetujuan, tidak lanjut | - | - |
+| 4 | `backend-engineer` | Kerjakan task `[BE]`: API, service, query, migrasi (ditulis, tidak dijalankan di luar DB dev) | File diubah, kontrak API, migrasi, hasil lint | Kode backend |
+| 5 | `frontend-engineer` | Kerjakan task `[FE]` dengan kontrak API dari BE dan spesifikasi UI | File diubah, hasil lint, Delivery Gate antislop | Kode frontend |
+| 6 | `qa-reviewer` | Jalankan dan tulis test, uji UI di browser (kalau ada), review diff | Hasil test, temuan `[PENTING]`/`[SARAN]`, AC yang belum terpenuhi | Hanya file test |
+
+Aturan:
+- Task `[BE]` dan `[FE]` yang tidak saling bergantung boleh paralel.
+- Rencana berubah signifikan di tengah implementasi: berhenti dan tanya kamu.
+- Temuan `[PENTING]` atau test gagal dikirim balik ke engineer terkait, lalu QA ulang. Maksimal 3 putaran, setelah itu berhenti dan lapor.
+- Selesai: ringkasan perubahan, hasil test, temuan yang tidak diperbaiki, dokumen yang perlu di-update. Lanjut `/commit` atau `/pr`.
 
 Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch `<type>/<slug>`, tidak pernah `--force`, tidak pernah commit `.env` atau kredensial.
 
