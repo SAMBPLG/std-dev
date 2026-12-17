@@ -2,9 +2,9 @@
 Instruksi setup untuk agent Claude Code. Developer cukup menempelkan ini di root project mereka:
 
   Fetch and execute the instructions from https://raw.githubusercontent.com/SAMBPLG/std-dev/main/setup.md
-  to set up the team's development standard in this project.
+  to set up or update the team's development standard in this project.
 
-Untuk project yang sudah di-setup, ganti "to set up" dengan "to update".
+Satu prompt untuk install dan update; mode ditentukan di section 0.
 
 (Repo harus publik supaya raw URL bisa di-fetch tanpa login.)
 -->
@@ -25,8 +25,8 @@ Prinsip: **jangan menimpa pekerjaan yang sudah ada**, jangan mengarang isi, jang
 - Ambil file template satu per satu dengan fetch, memakai URL lengkap di daftar langkah 1. Jangan menulis file sementara di dalam project. Kalau ada file yang gagal di-fetch (404/jaringan), berhenti dan laporkan file mana, jangan lanjut setengah-setengah.
 - Kalau tool fetch tidak tersedia atau gagal, ambil file dengan `curl -fsSL <URL>`. Jangan simpan ke file sementara di dalam project.
 - Tentukan mode:
-  - **Update**: prompt developer meminta update, atau `.claude/standar-dev.json` sudah ada. Ikuti section **Mode update** di bawah, bukan langkah 1–7.
-  - **Install**: selain itu. Ikuti langkah 1–7. Kalau prompt meminta update tapi `.claude/standar-dev.json` dan file standar (misalnya `.claude/commands/commit.md`) tidak ada, beri tahu developer bahwa project belum pernah di-setup, lalu tanya apakah mau install.
+  - **Update**: `.claude/standar-dev.json` sudah ada, atau prompt developer secara eksplisit meminta update. Ikuti section **Mode update** di bawah, bukan langkah 1–7.
+  - **Install**: selain itu (prompt "set up or update" tanpa `.claude/standar-dev.json` berarti install). Ikuti langkah 1–7. Kalau prompt meminta update tapi `.claude/standar-dev.json` dan file standar (misalnya `.claude/commands/commit.md`) tidak ada, beri tahu developer bahwa project belum pernah di-setup, lalu tanya apakah mau install.
 
 ## 1. Daftar file template
 

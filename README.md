@@ -1,17 +1,19 @@
 # Standard Development
 
-Standar development tim dengan Claude Code: command, agent, permission, MCP, dan template dokumentasi. Satu prompt memasangnya ke project yang sudah ada.
+Standar development tim dengan Claude Code: command, agent, permission, MCP, dan template dokumentasi. Satu prompt yang sama untuk pasang dan update.
 
-## Pasang ke project
+## Pasang atau update
 
-Buka Claude Code di **root project**, lalu tempel prompt ini:
+Buka Claude Code di **root project**, lalu tempel prompt ini (sama untuk project baru maupun yang sudah pernah di-setup):
 
 ```
 Fetch and execute the instructions from https://raw.githubusercontent.com/SAMBPLG/std-dev/main/setup.md
-to set up the team's development standard in this project.
+to set up or update the team's development standard in this project.
 ```
 
-Claude akan mempelajari project kamu (stack, perintah test/lint, struktur folder), memasang file standar, lalu melapor. Claude **tidak** melakukan commit atau push. Periksa dulu dengan `git diff`.
+Claude membaca `setup.md` lalu menentukan sendiri mode-nya: **install** kalau project belum pernah di-setup, **update** kalau `.claude/standar-dev.json` sudah ada.
+
+Mode install: Claude akan mempelajari project kamu (stack, perintah test/lint, struktur folder), memasang file standar, lalu melapor. Claude **tidak** melakukan commit atau push. Periksa dulu dengan `git diff`.
 
 Syarat: project adalah git repo, dan Claude Code sudah terpasang.
 
@@ -59,18 +61,9 @@ Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch 
 4. Buat user database read-only untuk DB dev/test, isi `DATABASE_URL_DEV` di `.env`, lalu export variabel dari `.env` ke shell sebelum menjalankan `claude` (Claude Code tidak membaca `.env` otomatis). Detail di section MCP `docs/technical.md`.
 5. Lengkapi bagian `<...>` di `CLAUDE.md` yang belum bisa diisi otomatis. Verifikasi aturan bisnis bertanda `[DRAFT]` di `docs/business.md`, lalu hapus tandanya kalau sudah benar.
 
-## Update standar
+## Mode update
 
-Project yang sudah pernah di-setup dan ingin menerima pembaruan: buka Claude Code di root project, lalu tempel:
-
-```
-Fetch and execute the instructions from https://raw.githubusercontent.com/SAMBPLG/std-dev/main/setup.md
-to update the team's development standard in this project.
-```
-
-Claude menambah file standar baru, menampilkan diff file yang berubah (kamu pilih: versi template / punya project / gabung), menawarkan hapus file lama yang sudah diganti (misalnya `/fitur` → `/pilot`), dan menawarkan alat tambahan yang belum terpasang. `CLAUDE.md` dan `docs/` milik project tidak ditulis ulang. Tidak ada commit atau push.
-
-Prompt install juga otomatis masuk mode update kalau `.claude/standar-dev.json` sudah ada.
+Dipilih otomatis kalau `.claude/standar-dev.json` sudah ada. Claude menambah file standar baru, menampilkan diff file yang berubah (kamu pilih: versi template / punya project / gabung), menawarkan hapus file lama yang sudah diganti (misalnya `/fitur` → `/pilot`), dan menawarkan alat tambahan yang belum terpasang. `CLAUDE.md` dan `docs/` milik project tidak ditulis ulang. Tidak ada commit atau push.
 
 ## Untuk maintainer repo ini
 
