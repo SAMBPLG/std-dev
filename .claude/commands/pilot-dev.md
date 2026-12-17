@@ -1,28 +1,29 @@
 ---
-description: Implementasi fitur dari task.md (backend → frontend → QA dengan scenario-test.md). Jalankan setelah /pilot dan /create-scenario-test
-argument-hint: <slug fitur di docs/features/>
+description: Implementasi satu fitur dari docs/task.md (backend → frontend → QA dengan docs/scenario-test.md). Jalankan setelah /pilot
+argument-hint: <ID fitur, misal F-01>
 ---
 
 Fitur: $ARGUMENTS
 
 ## 1. Cek syarat
-- Slug kosong: tampilkan daftar folder di `docs/features/` dan tanya fitur mana.
-- Wajib ada `docs/features/<slug>/task.md` dengan `Status: DISETUJUI`. Kalau tidak ada atau masih DRAFT, berhenti dan sarankan `/pilot`.
-- Wajib ada `docs/features/<slug>/scenario-test.md`. Kalau tidak ada, berhenti dan sarankan `/create-scenario-test <slug>`.
+- ID kosong: tampilkan tabel "Daftar fitur" dari `docs/brd.md` dan tanya fitur mana.
+- Section fitur di `docs/task.md` wajib ada dengan `Status: DISETUJUI`. Kalau tidak ada atau masih DRAFT, berhenti dan sarankan `/pilot`.
+- Section fitur di `docs/scenario-test.md` wajib ada. Kalau tidak ada, tanya user: "Buat scenario test sekarang?" Ya: ikuti skill `scenario-test`, tampilkan ringkasannya, lalu lanjut ke langkah 2. Tidak: berhenti.
+- Cek kolom "Bergantung" di task fitur ini. Kalau bergantung pada task fitur lain yang belum selesai, beri tahu user dan tanya apakah tetap lanjut.
 
 ## 2. Implementasi
-- Panggil `backend-engineer` untuk task `[BE]` dari `task.md`, beri slug dan ID task.
-- Lalu panggil `frontend-engineer` untuk task `[FE]`, beri slug, ID task, dan kontrak API final dari backend.
-- Task yang tidak saling bergantung (lihat kolom "Bergantung") boleh paralel, kecuali keduanya mengubah section modul yang sama di `docs/technical.md`.
+- Panggil `backend-engineer` untuk task BE fitur ini, beri ID fitur dan ID task.
+- Lalu panggil `frontend-engineer` untuk task FE, beri ID fitur, ID task, dan kontrak API final dari backend.
+- Task yang tidak saling bergantung boleh paralel, kecuali keduanya mengubah section modul yang sama di `docs/technical.md`.
 - Kalau engineer melaporkan rencana harus berubah signifikan, berhenti dan tanya user.
 
 ## 3. QA & review
-- Panggil `qa-reviewer` dengan slug. Dia menjalankan skenario di `scenario-test.md`.
+- Panggil `qa-reviewer` dengan ID fitur. Dia menjalankan skenario fitur ini di `docs/scenario-test.md`, termasuk regresi fitur lain.
 - Skenario gagal atau temuan [PENTING]: kirim ke engineer terkait untuk diperbaiki, lalu panggil `qa-reviewer` lagi. Maksimal 3 putaran; setelah itu berhenti dan laporkan ke user. Temuan [SARAN] boleh dilewati.
 
 ## 4. Ringkas
 - Task selesai (ID) dan yang belum, kalau ada.
-- Skenario: lulus / gagal / dilewati dari `scenario-test.md`.
+- Skenario: lulus / gagal / dilewati, termasuk regresi.
 - Temuan review yang tidak diperbaiki, beserta alasannya.
 - Section `docs/technical.md` yang diupdate.
 - Skenario yang perlu direvisi (dari laporan QA), kalau ada.

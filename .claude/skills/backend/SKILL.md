@@ -1,12 +1,12 @@
 ---
 name: backend
-description: Konvensi implementasi backend - route/API, service, query dan migrasi database, validasi, hak akses, dan logika bisnis sesuai aturan BR-... di BRD fitur, lalu dokumentasi di docs/technical.md. Pakai saat mengerjakan task [BE].
+description: Konvensi implementasi backend - route/API, service, query dan migrasi database, validasi, hak akses, dan logika bisnis sesuai aturan BR-... di docs/brd.md, lalu dokumentasi di docs/technical.md. Pakai saat mengerjakan task [BE].
 ---
 
 # Backend
 
 ## Sebelum menulis kode
-1. Baca task `[BE]` di `docs/features/<slug>/task.md`, aturan `BR-...` di `brd.md`, dan AC terkait di `user-story.md`.
+1. Baca task BE di section `F-<nn>` `docs/task.md`, aturan `BR-...` di `docs/brd.md` (termasuk aturan fitur lain di modul yang sama), dan AC terkait di `docs/user-story.md`.
 2. Baca `CLAUDE.md` (perintah lint/test, konvensi) dan section modul terkait di `docs/technical.md` (tabel, relasi, integrasi).
 3. Buka 1-2 endpoint/service serupa dan ikuti polanya: layer (route → service → repository/model), error handling, format response, logging.
 4. Untuk struktur tabel, cek skema/migrasi di kode atau MCP `dbhub` (read-only, DB dev).
@@ -30,7 +30,7 @@ description: Konvensi implementasi backend - route/API, service, query dan migra
   - Endpoint: `METHOD /path` — fungsi — aturan BR yang diterapkan.
   - Service/fungsi utama baru.
   - Integrasi eksternal baru.
-  - "Fitur terkait": `docs/features/<slug>/`.
+  - "Fitur terkait": tambah `F-<nn>`.
   - Update "Peta modul" kalau ada ketergantungan antar modul baru.
   - Jangan catat detail yang sudah jelas dari kode.
 - Laporkan kontrak API final supaya frontend-engineer bisa memakainya.

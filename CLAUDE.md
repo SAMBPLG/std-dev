@@ -19,16 +19,17 @@ Kalau perintah di atas berbeda dari `npm test` / `npm run lint`, sesuaikan juga 
 ## Dokumentasi
 
 - `docs/technical.md` — struktur modul, tabel, endpoint, integrasi, setup MCP (`.mcp.json`). Diupdate oleh `backend-engineer` dan `frontend-engineer`.
-- `docs/features/<slug>/` — satu folder per fitur, dibuat oleh `/pilot` dan `/create-scenario-test`:
-  - `brd.md` — BRD dan aturan bisnis dengan ID `BR-<MODUL>-<NN>` (unik di seluruh project).
-  - `user-story.md` — user story `US-<n>` dan acceptance criteria.
-  - `mockup.html` — mockup UI (hanya fitur ber-UI).
-  - `task.md` — task BE/FE dan estimasi hari.
-  - `scenario-test.md` — skenario test `TS-<nn>` yang dijalankan `qa-reviewer`.
+- Dokumen fitur, dibuat oleh `/pilot` dan `/create-scenario-test`. Satu file untuk semua fitur, satu section `## F-<nn> — <nama>` per fitur, supaya fitur baru mempertimbangkan fitur yang sudah ada:
+  - `docs/brd.md` — tabel "Daftar fitur" + BRD tiap fitur dengan aturan bisnis `BR-<MODUL>-<NN>`.
+  - `docs/user-story.md` — user story `US-<n>` dan acceptance criteria `AC-<n>.<m>`.
+  - `docs/mockup.html` — mockup UI semua fitur ber-UI, satu section per fitur.
+  - `docs/task.md` — task BE/FE `T-<n>` dan estimasi hari.
+  - `docs/scenario-test.md` — skenario test `TS-<nn>` yang dijalankan `qa-reviewer`.
+- Semua ID (`F`, `BR`, `US`, `AC`, `T`, `TS`) unik se-project dan tidak dipakai ulang.
 
-Selain itu jangan buat file `.md` baru di `docs/`. Topik teknis baru (release, MCP, dll.) masuk sebagai section di `technical.md`.
+Selain itu jangan buat file baru di `docs/`. Topik teknis baru (release, MCP, dll.) masuk sebagai section di `technical.md`.
 
-Baca section modul yang relevan sebelum mengubah kode. Jangan baca seluruh file kalau tidak perlu. Aturan bisnis modul: cari `BR-<MODUL>-` di `docs/features/*/brd.md`.
+Baca section modul atau fitur yang relevan sebelum mengubah kode (cari ID atau nama modul dengan Grep). Jangan baca seluruh file kalau tidak perlu.
 
 ## Struktur kode
 
@@ -47,7 +48,7 @@ Baca section modul yang relevan sebelum mengubah kode. Jangan baca seluruh file 
 
 | Situasi | Command |
 |---|---|
-| Fitur atau perubahan besar | `/pilot <deskripsi>` → `/create-scenario-test <slug>` → `/pilot-dev <slug>` → `/pr` |
+| Fitur atau perubahan besar | `/pilot <deskripsi>` → `/create-scenario-test F-<nn>` → `/pilot-dev F-<nn>` → `/pr` |
 | Perubahan biasa | `/pr <deskripsi>` |
 | Hanya commit lokal | `/commit` |
 | Perubahan kecil, langsung ke main | `/push-main` |

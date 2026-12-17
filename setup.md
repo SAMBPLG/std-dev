@@ -56,6 +56,7 @@ https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/desain-ui-
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/frontend/SKILL.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/backend/SKILL.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/qa-review/SKILL.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/scenario-test/SKILL.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/SKILL.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/LICENSE.txt
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/skills/webapp-testing/scripts/with_server.py
@@ -71,7 +72,7 @@ https://raw.githubusercontent.com/SAMBPLG/std-dev/main/CLAUDE.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/docs/technical.md
 ```
 
-File lain di repo template (termasuk `setup.md` ini) **tidak** disalin. Di `docs/`, yang dipasang hanya `technical.md`. Folder `docs/features/<slug>/` dibuat nanti oleh `/pilot`, jangan dibuat saat setup.
+File lain di repo template (termasuk `setup.md` ini) **tidak** disalin. Di `docs/`, yang dipasang hanya `technical.md`. Dokumen fitur (`docs/brd.md`, `user-story.md`, `mockup.html`, `task.md`, `scenario-test.md`) dibuat nanti oleh `/pilot` dan `/create-scenario-test`, jangan dibuat saat setup.
 
 ## 2. Pelajari project dulu
 
@@ -192,11 +193,17 @@ Project sudah pernah di-setup dan ingin menerima perubahan standar terbaru. Isi 
 1. **Fetch** semua file di daftar langkah 1. Aturan fetch di langkah 0 tetap berlaku.
 2. **File baru** (ada di template, belum ada di project): pasang dengan aturan "Kalau belum ada" di langkah 3. Untuk `settings.json`/`.mcp.json` yang sudah ada, pakai aturan merge.
 3. **File berbeda** (ada di keduanya, isi beda): tampilkan diff per file, lalu tanya: pakai versi template / pertahankan punya project / gabung manual. Kelompokkan file yang hanya beda kecil supaya developer tidak ditanya puluhan kali. Untuk `settings.json`, entri `Bash(...)` yang sudah disesuaikan project (langkah 4 butir 2) tetap dipertahankan.
-4. **File lama** (tabel di bawah): tunjukkan file lama dan penggantinya, lalu tanya apakah dihapus. Jangan hapus tanpa persetujuan. Kalau isinya sudah diubah project, tunjukkan bagian yang diubah supaya bisa dipindah ke file pengganti dulu.
-5. **Referensi lama**: cari nama lama di tabel (misalnya `/fitur`, `tester`, `code-reviewer`, `business.md`) di `CLAUDE.md`, `docs/`, dan `.claude/`. Tawarkan penggantian ke nama baru; ubah hanya baris yang menyebut nama itu. Section "Dokumentasi" dan baris `/pilot` di "Alur kerja" pada `CLAUDE.md` project: tampilkan diff dengan versi template dan tawarkan penggantian, karena alur `/pilot` → `/create-scenario-test` → `/pilot-dev` dan folder `docs/features/` baru ada di versi ini.
-6. **Jangan** jalankan ulang langkah 2 dan 4 (pelajari project, isi `CLAUDE.md`/`docs/`). Pengecualian: section `CLAUDE.md` yang belum ada, tambahkan seperti aturan langkah 3.
-7. **Alat tambahan**: jalankan langkah 5 hanya untuk alat yang belum terpasang. Alat yang dulu ditolak developer: tanya sekali lagi, kalau ditolak lagi lewati.
-8. **Verifikasi** seperti langkah 6, lalu perbarui `updatedAt` di `.claude/standar-dev.json` (buat file itu kalau belum ada, dengan `installedAt` diisi "unknown").
+4. **Dokumen fitur per folder** (`docs/features/<slug>/` dari versi sebelumnya): standar sekarang memakai satu file per jenis di `docs/` dengan section `## F-<nn> — <nama>` per fitur. Tunjukkan folder yang ada, lalu tawarkan migrasi. Kalau setuju:
+   - Beri tiap folder ID `F-<nn>` berurutan (urut tanggal commit pertama folder, kalau git ada).
+   - Pindahkan isi tiap file jadi section fitur di `docs/brd.md`, `docs/user-story.md`, `docs/mockup.html`, `docs/task.md`, `docs/scenario-test.md`. Isi dan status tidak diubah, hanya heading-nya disesuaikan.
+   - Buat tabel "Daftar fitur" di atas `docs/brd.md`.
+   - ID `US`, `AC`, `T`, `TS` yang bentrok antar fitur: beri nomor baru dan ganti semua rujukannya di dokumen. ID `BR` tidak diubah.
+   - Hapus folder lama hanya setelah developer memeriksa hasilnya dan setuju.
+5. **File lama** (tabel di bawah): tunjukkan file lama dan penggantinya, lalu tanya apakah dihapus. Jangan hapus tanpa persetujuan. Kalau isinya sudah diubah project, tunjukkan bagian yang diubah supaya bisa dipindah ke file pengganti dulu.
+6. **Referensi lama**: cari nama lama di tabel (misalnya `/fitur`, `tester`, `code-reviewer`, `business.md`) di `CLAUDE.md`, `docs/`, dan `.claude/`. Tawarkan penggantian ke nama baru; ubah hanya baris yang menyebut nama itu. Section "Dokumentasi" dan baris `/pilot` di "Alur kerja" pada `CLAUDE.md` project: tampilkan diff dengan versi template dan tawarkan penggantian, karena alur `/pilot` → `/create-scenario-test` → `/pilot-dev` dan folder dokumen fitur di `docs/brd.md` dkk. baru ada di versi ini.
+7. **Jangan** jalankan ulang langkah 2 dan 4 (pelajari project, isi `CLAUDE.md`/`docs/`). Pengecualian: section `CLAUDE.md` yang belum ada, tambahkan seperti aturan langkah 3.
+8. **Alat tambahan**: jalankan langkah 5 hanya untuk alat yang belum terpasang. Alat yang dulu ditolak developer: tanya sekali lagi, kalau ditolak lagi lewati.
+9. **Verifikasi** seperti langkah 6, lalu perbarui `updatedAt` di `.claude/standar-dev.json` (buat file itu kalau belum ada, dengan `installedAt` diisi "unknown").
 
 ## Lingkungan chat
 
@@ -231,7 +238,8 @@ Berlaku di chat claude.ai. Kamu tidak bisa membaca atau menulis project develope
 | `.claude/commands/fitur.md` | `.claude/commands/pilot.md` |
 | `.claude/agents/tester.md` | `.claude/agents/qa-reviewer.md` |
 | `.claude/agents/code-reviewer.md` | `.claude/agents/qa-reviewer.md` |
-| `docs/business.md` | `docs/features/<slug>/brd.md` (aturan bisnis per fitur). Isinya milik project: tawarkan tetap disimpan sebagai referensi atau dihapus, jangan pindahkan otomatis |
+| `docs/business.md` | `docs/brd.md` (aturan bisnis per fitur). Isinya milik project: tawarkan tetap disimpan sebagai referensi atau dihapus, jangan pindahkan otomatis |
+| `docs/features/<slug>/` | `docs/brd.md`, `user-story.md`, `mockup.html`, `task.md`, `scenario-test.md` (lihat butir 4 di atas) |
 
 ### Laporan update
 ```
@@ -239,6 +247,7 @@ Ditambah:   <file baru>
 Diperbarui: <file yang pakai versi template / digabung>
 Dipertahankan: <file berbeda yang tetap versi project>
 Dihapus:    <file lama yang dihapus, atau "-">
+Dimigrasi:  <docs/features/<slug>/ → F-<nn>, atau "-">
 Referensi diganti: <file: nama lama → nama baru, atau "-">
 Alat tambahan: <alat baru: terpasang / ditolak / sudah ada>
 Langkah berikut:

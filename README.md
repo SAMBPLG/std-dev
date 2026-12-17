@@ -27,7 +27,7 @@ Syarat: Claude Code sudah terpasang. Git repo tidak wajib.
 |---|---|
 | `.claude/commands/` | `/pilot`, `/create-scenario-test`, `/pilot-dev`, `/pr`, `/commit`, `/push-main` |
 | `.claude/agents/` | `business-analyst`, `product-manager`, `ui-ux-designer`, `frontend-engineer`, `backend-engineer`, `qa-reviewer` (model Sonnet; `business-analyst` Opus) |
-| `.claude/skills/` | Skill per agent: `analisis-bisnis` + `grill-me` (BA), `perencanaan-produk`, `desain-ui-ux`, `frontend`, `backend`, `qa-review` + `webapp-testing` (QA, Playwright; dari [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), Apache-2.0) |
+| `.claude/skills/` | Skill per agent: `analisis-bisnis` + `grill-me` (BA), `perencanaan-produk`, `desain-ui-ux`, `frontend`, `backend`, `scenario-test`, `qa-review` + `webapp-testing` (QA, Playwright; dari [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), Apache-2.0) |
 | `.claude/settings.json` | Permission bersama: blok `.env`, `--force`, `reset --hard`; push selalu minta konfirmasi |
 | `.mcp.json` | MCP server standar tim: `context7` dan `dbhub` (database) |
 | `dbhub.toml` | Konfigurasi DBHub: DB dev/test, `execute_sql` read-only |
@@ -38,7 +38,7 @@ Syarat: Claude Code sudah terpasang. Git repo tidak wajib.
 | `.gitignore` | Menambah `.env*` dan `settings.local.json` |
 | `CLAUDE.md` | Perintah project, konvensi, jebakan |
 | `docs/technical.md` | Peta modul, struktur teknis, endpoint, setup MCP. Diupdate BE/FE saat `/pilot-dev` |
-| `docs/features/<slug>/` | Dibuat per fitur oleh `/pilot`: `brd.md`, `user-story.md`, `mockup.html`, `task.md`, `scenario-test.md` |
+| `docs/brd.md`, `user-story.md`, `mockup.html`, `task.md`, `scenario-test.md` | Dibuat oleh `/pilot` saat fitur pertama. Satu file untuk semua fitur, satu section `F-<nn>` per fitur |
 
 File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kamu yang memutuskan. 
 
@@ -46,7 +46,7 @@ File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kam
 
 | Situasi | Command |
 |---|---|
-| Fitur atau perubahan besar | `/pilot <deskripsi>` → `/create-scenario-test <slug>` → `/pilot-dev <slug>` → `/pr` |
+| Fitur atau perubahan besar | `/pilot <deskripsi>` → `/create-scenario-test F-<nn>` → `/pilot-dev F-<nn>` → `/pr` |
 | Perubahan biasa | `/pr <deskripsi>` |
 | Commit lokal saja | `/commit` |
 | Perubahan kecil langsung ke main/master, tanpa PR | `/push-main` |
@@ -54,27 +54,29 @@ File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kam
 ## Workflow fitur
 
 ```
-/pilot                  BA → [validasi kamu] → UI/UX → PM → [validasi kamu] → stop
+/pilot                  BA → [validasi kamu] → UI/UX → PM → [validasi kamu] → (scenario test?) → stop
 /create-scenario-test   scenario-test.md
 /pilot-dev              BE → FE → QA (pakai scenario-test.md) → ringkasan
 ```
 
-Semua dokumen fitur ada di `docs/features/<slug>/`.
+Dokumen fitur ada di `docs/`, satu file per jenis, satu section `F-<nn>` per fitur. Dengan begitu BA, UI/UX, PM, dan QA selalu melihat fitur yang sudah ada: aturan yang bentrok, layar yang bisa dipakai ulang, task yang saling bergantung, dan skenario regresi.
+
+Revisi fitur: `/pilot F-<nn>`.
 
 | Tahap | Agent / command | Tugas | Output |
 |---|---|---|---|
-| 1 | `business-analyst` | Tanya kamu satu per satu sampai jelas, lalu tulis BRD dan user story | `brd.md` (aturan `BR-...`), `user-story.md` (US + AC) |
+| 1 | `business-analyst` | Cek fitur yang sudah ada, tanya kamu satu per satu sampai jelas, lalu tulis BRD dan user story | Section fitur di `brd.md` (aturan `BR-...`, dampak ke fitur lain) dan `user-story.md` (US + AC) |
 | ✓ | **Kamu** | Validasi BRD dan user story. Minta revisi atau setujui | Status `DISETUJUI` |
-| 2 | `ui-ux-designer` | Hanya fitur ber-UI: mockup memakai komponen dan gaya project | `mockup.html` (buka di browser) |
+| 2 | `ui-ux-designer` | Hanya fitur ber-UI: mockup memakai komponen, gaya, dan layar fitur yang sudah ada | Section fitur di `mockup.html` (buka di browser) |
 | 3 | `product-manager` | Pecah jadi task BE/FE berurutan, dengan estimasi | `task.md` (estimasi hari kerja per task dan total) |
 | ✓ | **Kamu** | Validasi task dan estimasi. `/pilot` berhenti di sini | Status `DISETUJUI` |
-| 4 | `/create-scenario-test <slug>` | Skenario positif, negatif, edge dari AC dan aturan BR | `scenario-test.md` (`TS-<nn>`) |
+| 4 | `/create-scenario-test F-<nn>`, atau ditawarkan di akhir `/pilot` / awal `/pilot-dev` | Skenario positif, negatif, edge dari AC dan aturan BR, plus regresi fitur terdampak (skill `scenario-test`) | Section fitur di `scenario-test.md` (`TS-<nn>`) |
 | 5 | `backend-engineer` | Task BE: API, service, query, migrasi | Kode + update `technical.md` |
 | 6 | `frontend-engineer` | Task FE mengikuti `mockup.html` dan kontrak API | Kode + update `technical.md` |
-| 7 | `qa-reviewer` | Jalankan tiap skenario `TS-...`, tulis test, review diff | Status per skenario, temuan `[PENTING]`/`[SARAN]` |
+| 7 | `qa-reviewer` | Jalankan tiap skenario `TS-...` (termasuk regresi), tulis test, review diff | Status per skenario, temuan `[PENTING]`/`[SARAN]` |
 
 Aturan:
-- `/pilot-dev` hanya jalan kalau `task.md` sudah `DISETUJUI` dan `scenario-test.md` ada.
+- `/pilot-dev` hanya jalan kalau task fitur sudah `DISETUJUI`. Kalau skenario fitur belum ada, kamu ditawari membuatnya dulu.
 - Task BE dan FE yang tidak saling bergantung boleh paralel.
 - Rencana berubah signifikan di tengah implementasi: berhenti dan tanya kamu.
 - Skenario gagal atau temuan `[PENTING]` dikirim balik ke engineer, lalu QA ulang. Maksimal 3 putaran.

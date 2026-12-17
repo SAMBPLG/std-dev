@@ -37,4 +37,4 @@ Pertanyaan berikutnya: <satu pertanyaan>
 Subagent tidak bisa bertanya langsung ke user. Kembalikan blok format di atas sebagai laporan akhir lalu berhenti. Pemanggil akan meneruskan pertanyaan ke user dan mengirim jawabannya kembali kepadamu. Ulangi sampai "Masih terbuka: -".
 
 ## Hasil akhir
-Tulis hasilnya sebagai `brd.md` (aturan `BR-...`) dan `user-story.md` (acceptance criteria Given/When/Then) di `docs/features/<slug>/`. Lihat skill `analisis-bisnis`.
+Tulis hasilnya sebagai section fitur di `docs/brd.md` (aturan `BR-...`) dan `docs/user-story.md` (acceptance criteria Given/When/Then). Lihat skill `analisis-bisnis`.

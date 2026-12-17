@@ -21,7 +21,7 @@ Relasi antar modul. Reviewer memakai bagian ini untuk menilai dampak lintas modu
 - **Halaman/komponen UI:** <route/path — fungsi>
 - **Integrasi eksternal:** <API/queue/layanan lain, atau "-">
 - **Cara test:** <perintah atau path test khusus modul>
-- **Fitur terkait:** <`docs/features/<slug>/`, atau "-">
+- **Fitur terkait:** <`F-..` di `docs/brd.md`, atau "-">
 - **Catatan:** <hal teknis yang tidak jelas dari kode>
 
 ## MCP
