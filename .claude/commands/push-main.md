@@ -19,7 +19,7 @@ Catatan dari user: $ARGUMENTS
 - Kalau perubahannya besar (fitur baru, migrasi DB, ubah aturan bisnis penting), berhenti dan sarankan `/pr`.
 
 ### 2. Update dokumentasi
-- Perubahan logika bisnis → update `docs/business.md` (pakai ID `BR-...`).
+- Perubahan aturan bisnis fitur → update `docs/features/<slug>/brd.md` (pakai ID `BR-...`).
 - Perubahan struktur/teknis → update `docs/technical.md`.
 - Kalau selama task ini ada hal yang Claude salah paham soal project, tambahkan 1 baris di bagian jebakan di `CLAUDE.md`.
 - Tidak ada yang berubah → jangan sentuh dokumen.

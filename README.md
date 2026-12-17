@@ -25,7 +25,7 @@ Syarat: Claude Code sudah terpasang. Git repo tidak wajib.
 
 | File | Fungsi |
 |---|---|
-| `.claude/commands/` | `/pilot`, `/pr`, `/commit`, `/push-main` |
+| `.claude/commands/` | `/pilot`, `/create-scenario-test`, `/pilot-dev`, `/pr`, `/commit`, `/push-main` |
 | `.claude/agents/` | `business-analyst`, `product-manager`, `ui-ux-designer`, `frontend-engineer`, `backend-engineer`, `qa-reviewer` (model Sonnet; `business-analyst` Opus) |
 | `.claude/skills/` | Skill per agent: `analisis-bisnis` + `grill-me` (BA), `perencanaan-produk`, `desain-ui-ux`, `frontend`, `backend`, `qa-review` + `webapp-testing` (QA, Playwright; dari [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), Apache-2.0) |
 | `.claude/settings.json` | Permission bersama: blok `.env`, `--force`, `reset --hard`; push selalu minta konfirmasi |
@@ -37,41 +37,48 @@ Syarat: Claude Code sudah terpasang. Git repo tidak wajib.
 | `.env.example` | Template variabel untuk `${VAR}` di MCP |
 | `.gitignore` | Menambah `.env*` dan `settings.local.json` |
 | `CLAUDE.md` | Perintah project, konvensi, jebakan |
-| `docs/business.md` | Aturan bisnis dengan ID `BR-<MODUL>-<NN>` |
-| `docs/technical.md` | Peta modul, struktur teknis, setup MCP |
+| `docs/technical.md` | Peta modul, struktur teknis, endpoint, setup MCP. Diupdate BE/FE saat `/pilot-dev` |
+| `docs/features/<slug>/` | Dibuat per fitur oleh `/pilot`: `brd.md`, `user-story.md`, `mockup.html`, `task.md`, `scenario-test.md` |
 
-File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kamu yang memutuskan. `docs/` hanya berisi dua file di atas.
+File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kamu yang memutuskan. 
 
 ## Alur kerja harian
 
 | Situasi | Command |
 |---|---|
-| Fitur atau perubahan besar | `/pilot <deskripsi>`, lalu `/pr` |
+| Fitur atau perubahan besar | `/pilot <deskripsi>` → `/create-scenario-test <slug>` → `/pilot-dev <slug>` → `/pr` |
 | Perubahan biasa | `/pr <deskripsi>` |
 | Commit lokal saja | `/commit` |
 | Perubahan kecil langsung ke main/master, tanpa PR | `/push-main` |
 
-## Workflow agent (`/pilot`)
+## Workflow fitur
 
 ```
-BA → PM → (UI/UX) → [persetujuan kamu] → BE → FE → QA → ringkasan
+/pilot                  BA → [validasi kamu] → UI/UX → PM → [validasi kamu] → stop
+/create-scenario-test   scenario-test.md
+/pilot-dev              BE → FE → QA (pakai scenario-test.md) → ringkasan
 ```
 
-| # | Agent | Tugas | Output | Akses |
-|---|---|---|---|---|
-| 1 | `business-analyst` | Tanya kamu satu per satu sampai tidak ada cabang terbuka, lalu tulis aturan `BR-...` | Kebutuhan, ID `BR-...`, pertanyaan terbuka | Tulis `docs/business.md` saja |
-| 2 | `product-manager` | Pecah jadi scope dan task `[BE]`/`[FE]`/`[UI]` berurutan, plus acceptance criteria Given/When/Then | Scope, task, AC, risiko | Read-only |
-| 3 | `ui-ux-designer` | Hanya kalau ada task `[UI]`: rancang alur, state, validasi, komponen yang dipakai ulang | Spesifikasi UI untuk FE | Read-only |
-| - | **Kamu** | Setujui rencana. Tanpa persetujuan, tidak lanjut | - | - |
-| 4 | `backend-engineer` | Kerjakan task `[BE]`: API, service, query, migrasi (ditulis, tidak dijalankan di luar DB dev) | File diubah, kontrak API, migrasi, hasil lint | Kode backend |
-| 5 | `frontend-engineer` | Kerjakan task `[FE]` dengan kontrak API dari BE dan spesifikasi UI | File diubah, hasil lint, Delivery Gate antislop | Kode frontend |
-| 6 | `qa-reviewer` | Jalankan dan tulis test, uji UI di browser (kalau ada), review diff | Hasil test, temuan `[PENTING]`/`[SARAN]`, AC yang belum terpenuhi | Hanya file test |
+Semua dokumen fitur ada di `docs/features/<slug>/`.
+
+| Tahap | Agent / command | Tugas | Output |
+|---|---|---|---|
+| 1 | `business-analyst` | Tanya kamu satu per satu sampai jelas, lalu tulis BRD dan user story | `brd.md` (aturan `BR-...`), `user-story.md` (US + AC) |
+| ✓ | **Kamu** | Validasi BRD dan user story. Minta revisi atau setujui | Status `DISETUJUI` |
+| 2 | `ui-ux-designer` | Hanya fitur ber-UI: mockup memakai komponen dan gaya project | `mockup.html` (buka di browser) |
+| 3 | `product-manager` | Pecah jadi task BE/FE berurutan, dengan estimasi | `task.md` (estimasi hari kerja per task dan total) |
+| ✓ | **Kamu** | Validasi task dan estimasi. `/pilot` berhenti di sini | Status `DISETUJUI` |
+| 4 | `/create-scenario-test <slug>` | Skenario positif, negatif, edge dari AC dan aturan BR | `scenario-test.md` (`TS-<nn>`) |
+| 5 | `backend-engineer` | Task BE: API, service, query, migrasi | Kode + update `technical.md` |
+| 6 | `frontend-engineer` | Task FE mengikuti `mockup.html` dan kontrak API | Kode + update `technical.md` |
+| 7 | `qa-reviewer` | Jalankan tiap skenario `TS-...`, tulis test, review diff | Status per skenario, temuan `[PENTING]`/`[SARAN]` |
 
 Aturan:
-- Task `[BE]` dan `[FE]` yang tidak saling bergantung boleh paralel.
+- `/pilot-dev` hanya jalan kalau `task.md` sudah `DISETUJUI` dan `scenario-test.md` ada.
+- Task BE dan FE yang tidak saling bergantung boleh paralel.
 - Rencana berubah signifikan di tengah implementasi: berhenti dan tanya kamu.
-- Temuan `[PENTING]` atau test gagal dikirim balik ke engineer terkait, lalu QA ulang. Maksimal 3 putaran, setelah itu berhenti dan lapor.
-- Selesai: ringkasan perubahan, hasil test, temuan yang tidak diperbaiki, dokumen yang perlu di-update. Lanjut `/commit` atau `/pr`.
+- Skenario gagal atau temuan `[PENTING]` dikirim balik ke engineer, lalu QA ulang. Maksimal 3 putaran.
+- Selesai: lanjut `/commit` atau `/pr`.
 
 Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch `<type>/<slug>`, tidak pernah `--force`, tidak pernah commit `.env` atau kredensial.
 
@@ -81,7 +88,7 @@ Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch 
 2. Restart Claude Code supaya command, agent, dan settings terbaca.
 3. Jalankan `/mcp` dan setujui server dari `.mcp.json` setelah diperiksa.
 4. Buat user database read-only untuk DB dev/test, isi `DATABASE_URL_DEV` di `.env`, lalu export variabel dari `.env` ke shell sebelum menjalankan `claude` (Claude Code tidak membaca `.env` otomatis). Detail di section MCP `docs/technical.md`.
-5. Lengkapi bagian `<...>` di `CLAUDE.md` yang belum bisa diisi otomatis. Verifikasi aturan bisnis bertanda `[DRAFT]` di `docs/business.md`, lalu hapus tandanya kalau sudah benar.
+5. Lengkapi bagian `<...>` di `CLAUDE.md` yang belum bisa diisi otomatis.
 
 ## Mode update
 

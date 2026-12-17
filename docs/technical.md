@@ -1,8 +1,8 @@
 # Dokumentasi Teknis
 
-Satu section per modul. Update kalau struktur, tabel, service, atau integrasi berubah. Jangan catat detail yang sudah jelas dari kode.
+Satu section per modul. Update kalau struktur, tabel, endpoint, halaman, service, atau integrasi berubah. Jangan catat detail yang sudah jelas dari kode.
 
-Dipakai oleh: `/pilot`, `/pr`, semua agent di `.claude/agents/`.
+Ditulis oleh: `backend-engineer` dan `frontend-engineer` (di `/pilot-dev`), masing-masing hanya section modul yang diubahnya. Dibaca oleh: semua agent di `.claude/agents/`, `/pr`.
 
 ## Peta modul
 
@@ -17,8 +17,11 @@ Relasi antar modul. Reviewer memakai bagian ini untuk menilai dampak lintas modu
 - **Lokasi kode:** `<path/>`
 - **Tabel/model utama:** <nama tabel dan kolom penting>
 - **Service/fungsi utama:** <nama dan tanggung jawab 1 baris>
+- **Endpoint:** <`METHOD /path` — fungsi — aturan BR-... yang diterapkan>
+- **Halaman/komponen UI:** <route/path — fungsi>
 - **Integrasi eksternal:** <API/queue/layanan lain, atau "-">
 - **Cara test:** <perintah atau path test khusus modul>
+- **Fitur terkait:** <`docs/features/<slug>/`, atau "-">
 - **Catatan:** <hal teknis yang tidak jelas dari kode>
 
 ## MCP

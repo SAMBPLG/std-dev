@@ -27,8 +27,8 @@ Deskripsi dari user: $ARGUMENTS
   - slug: kebab-case, huruf kecil, maks 5 kata, misal `feat/validasi-tanggal-jatuh-tempo`.
 
 ### 2. Cek dokumentasi
-- Perubahan logika bisnis → cek `docs/business.md`, update aturan terkait (pakai ID `BR-...`).
-- Perubahan struktur/teknis (tabel, service, integrasi) → cek `docs/technical.md`.
+- Perubahan aturan bisnis fitur → cek `docs/features/<slug>/brd.md`, update aturan terkait (pakai ID `BR-...`).
+- Perubahan struktur/teknis (tabel, service, endpoint, integrasi) → cek `docs/technical.md`.
 - Tidak perlu update kalau tidak ada yang berubah. Jangan menambah teks yang tidak perlu.
 
 ### 3. Commit & push

@@ -39,6 +39,8 @@ Path file di project = bagian URL setelah `.../main/`.
 ```
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/commit.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pilot.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/create-scenario-test.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pilot-dev.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pr.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/push-main.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/business-analyst.md
@@ -66,11 +68,10 @@ https://raw.githubusercontent.com/SAMBPLG/std-dev/main/dbhub.toml
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.env.example
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.gitignore
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/CLAUDE.md
-https://raw.githubusercontent.com/SAMBPLG/std-dev/main/docs/business.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/docs/technical.md
 ```
 
-File lain di repo template (termasuk `setup.md` ini) **tidak** disalin. Folder `docs/` hanya boleh berisi `business.md` dan `technical.md`.
+File lain di repo template (termasuk `setup.md` ini) **tidak** disalin. Di `docs/`, yang dipasang hanya `technical.md`. Folder `docs/features/<slug>/` dibuat nanti oleh `/pilot`, jangan dibuat saat setup.
 
 ## 2. Pelajari project dulu
 
@@ -81,7 +82,6 @@ Sebelum menyalin, baca project dan catat:
 - Nama dan deskripsi project (README, manifest).
 - Apakah `CLAUDE.md`, `docs/`, `.claude/`, `.mcp.json`, `.gitignore` sudah ada.
 - Modul/domain: entry point, route/controller, model/skema/migrasi, service, job/queue, integrasi eksternal (HTTP client, SDK), dan test.
-- Aturan yang tertanam di kode: validasi, constraint database, transisi status, perhitungan, hak akses.
 - Pola yang konsisten: penamaan, struktur folder, error handling, pola test, konfigurasi CI.
 - Nama variabel environment yang dipakai (**hanya namanya, jangan baca atau salin nilainya**; jangan buka `.env`).
 
@@ -100,7 +100,6 @@ File yang isinya masih sama persis dengan template (misalnya hasil dari lingkung
 | `.env.example` | Salin | Tambahkan baris yang belum ada |
 | `.gitignore` | Salin | Tambahkan baris yang belum ada |
 | `CLAUDE.md` | Salin lalu isi (langkah 4) | Jangan timpa. Tambahkan hanya section yang belum ada (Perintah, Dokumentasi, Konvensi, Alur kerja, Jebakan). Isi yang sudah ada tetap |
-| `docs/business.md` | Salin lalu isi draft aturan dari kode (langkah 4) | Jangan ubah |
 | `docs/technical.md` | Salin, lalu isi modul dari kode nyata | Jangan timpa. Tambahkan section `## MCP` bila belum ada |
 
 Setelah selesai, tulis `.claude/standar-dev.json`:
@@ -120,15 +119,10 @@ Tujuannya: `CLAUDE.md` dan `docs/` yang dihasilkan berisi fakta project ini, buk
    - "Jebakan" awal: hal yang tidak jelas dan terbukti dari kode atau config, misalnya variabel env wajib (nama saja), langkah setup khusus, file hasil generate yang tidak boleh diedit tangan.
 2. **`.claude/settings.json`**: ganti entri `Bash(npm ...)` sesuai package manager dan perintah test/lint project (misalnya `pnpm`, `pytest`, `go test`, `composer`). Hapus entri `npm` kalau tidak dipakai.
 3. **`docs/technical.md`**: isi "Peta modul" (relasi antar modul dari import/pemakaian nyata) dan satu section per modul: lokasi kode, tabel/model utama dan kolom penting (dari skema/migrasi/ORM), service utama, integrasi eksternal, cara test, catatan teknis yang tidak jelas dari kode.
-4. **`docs/business.md`** (hanya kalau file ini baru/masih template): tulis **draft** aturan bisnis yang punya bukti di kode, yaitu validasi, constraint, transisi status, rumus perhitungan, dan hak akses yang penting.
-   - Pakai format template dan ID `BR-<MODUL>-<NN>`. Isi "Kode terkait" dengan `path:baris`.
-   - Beri tanda `[DRAFT]` di judul setiap aturan. Jangan mengarang aturan yang tidak ada di kode, dan jangan menebak alasan bisnisnya: tulis apa yang dilakukan kode.
-   - Batasi pada aturan yang paling penting, maksimal sekitar 10 per modul.
-   - Developer yang menghapus tanda `[DRAFT]` setelah memverifikasi. Daftarkan semua draft di laporan akhir.
-5. **DBHub (`.mcp.json`, `dbhub.toml`)**: tentukan apakah project memakai database (dari ORM, migrasi, driver, atau nama env seperti `DATABASE_URL`).
+4. **DBHub (`.mcp.json`, `dbhub.toml`)**: tentukan apakah project memakai database (dari ORM, migrasi, driver, atau nama env seperti `DATABASE_URL`).
    - Ada database: pastikan format DSN contoh di `dbhub.toml` dan `.env.example` sesuai dialeknya (postgres, mysql, mariadb, sqlserver, sqlite). Jangan baca `.env` dan jangan mengisi kredensial asli. Ingatkan developer membuat user read-only dan mengisi `DATABASE_URL_DEV` dengan DB dev/test.
    - Tidak ada database: hapus `dbhub` dari `.mcp.json`, `enabledMcpjsonServers`, dan `permissions.allow` di `settings.json`, jangan salin `dbhub.toml`, dan hapus baris `DATABASE_URL_DEV` dari `.env.example`.
-6. Placeholder `<...>` yang tidak bisa dipastikan dari kode: tinggalkan, dan daftarkan di laporan akhir.
+5. Placeholder `<...>` yang tidak bisa dipastikan dari kode: tinggalkan, dan daftarkan di laporan akhir.
 
 ## 5. Alat tambahan (caveman, ponytail, antislop, rtk, Playwright)
 
@@ -183,7 +177,6 @@ Terpasang: <daftar file baru>
 Digabung:  <file yang di-merge, dan apa yang ditambah>
 Dilewati:  <file yang sudah ada dan dipertahankan>
 Alat tambahan: <caveman, ponytail, antislop, rtk, Playwright: terpasang / sudah ada / ditolak>
-Draft aturan bisnis: <daftar BR-... bertanda [DRAFT] yang perlu diverifikasi developer>
 Perlu diisi manual: <placeholder/bagian yang belum bisa dipastikan>
 Langkah berikut:
 1. Periksa perubahan dengan git diff, lalu jalankan /commit atau /pr.
@@ -200,7 +193,7 @@ Project sudah pernah di-setup dan ingin menerima perubahan standar terbaru. Isi 
 2. **File baru** (ada di template, belum ada di project): pasang dengan aturan "Kalau belum ada" di langkah 3. Untuk `settings.json`/`.mcp.json` yang sudah ada, pakai aturan merge.
 3. **File berbeda** (ada di keduanya, isi beda): tampilkan diff per file, lalu tanya: pakai versi template / pertahankan punya project / gabung manual. Kelompokkan file yang hanya beda kecil supaya developer tidak ditanya puluhan kali. Untuk `settings.json`, entri `Bash(...)` yang sudah disesuaikan project (langkah 4 butir 2) tetap dipertahankan.
 4. **File lama** (tabel di bawah): tunjukkan file lama dan penggantinya, lalu tanya apakah dihapus. Jangan hapus tanpa persetujuan. Kalau isinya sudah diubah project, tunjukkan bagian yang diubah supaya bisa dipindah ke file pengganti dulu.
-5. **Referensi lama**: cari nama lama di tabel (misalnya `/fitur`, `tester`, `code-reviewer`) di `CLAUDE.md`, `docs/`, dan `.claude/`. Tawarkan penggantian ke nama baru; ubah hanya baris yang menyebut nama itu.
+5. **Referensi lama**: cari nama lama di tabel (misalnya `/fitur`, `tester`, `code-reviewer`, `business.md`) di `CLAUDE.md`, `docs/`, dan `.claude/`. Tawarkan penggantian ke nama baru; ubah hanya baris yang menyebut nama itu. Section "Dokumentasi" dan baris `/pilot` di "Alur kerja" pada `CLAUDE.md` project: tampilkan diff dengan versi template dan tawarkan penggantian, karena alur `/pilot` → `/create-scenario-test` → `/pilot-dev` dan folder `docs/features/` baru ada di versi ini.
 6. **Jangan** jalankan ulang langkah 2 dan 4 (pelajari project, isi `CLAUDE.md`/`docs/`). Pengecualian: section `CLAUDE.md` yang belum ada, tambahkan seperti aturan langkah 3.
 7. **Alat tambahan**: jalankan langkah 5 hanya untuk alat yang belum terpasang. Alat yang dulu ditolak developer: tanya sekali lagi, kalau ditolak lagi lewati.
 8. **Verifikasi** seperti langkah 6, lalu perbarui `updatedAt` di `.claude/standar-dev.json` (buat file itu kalau belum ada, dengan `installedAt` diisi "unknown").
@@ -219,8 +212,8 @@ Berlaku di chat claude.ai. Kamu tidak bisa membaca atau menulis project develope
 4. Sesuaikan dari jawaban developer saja (jangan mengarang):
    - `CLAUDE.md`: nama, deskripsi, tabel perintah. Section lain biarkan placeholder `<...>`.
    - `.claude/settings.json`: entri `Bash(...)` sesuai package manager dan perintah test/lint.
-   - DBHub: ikuti langkah 4 butir 5 (sesuaikan dialek, atau buang dbhub kalau tanpa database).
-   - `docs/business.md` dan `docs/technical.md`: biarkan template, karena butuh membaca kode.
+   - DBHub: ikuti langkah 4 butir 4 (sesuaikan dialek, atau buang dbhub kalau tanpa database).
+   - `docs/technical.md`: biarkan template, karena butuh membaca kode.
    - Jangan buat `.claude/standar-dev.json`.
 5. Berikan hasilnya: kalau bisa membuat file, satu `std-dev.zip` berisi semua file dengan path yang benar; kalau tidak, satu blok kode per file dengan path-nya sebagai judul.
 6. Akhiri dengan:
@@ -238,6 +231,7 @@ Berlaku di chat claude.ai. Kamu tidak bisa membaca atau menulis project develope
 | `.claude/commands/fitur.md` | `.claude/commands/pilot.md` |
 | `.claude/agents/tester.md` | `.claude/agents/qa-reviewer.md` |
 | `.claude/agents/code-reviewer.md` | `.claude/agents/qa-reviewer.md` |
+| `docs/business.md` | `docs/features/<slug>/brd.md` (aturan bisnis per fitur). Isinya milik project: tawarkan tetap disimpan sebagai referensi atau dihapus, jangan pindahkan otomatis |
 
 ### Laporan update
 ```

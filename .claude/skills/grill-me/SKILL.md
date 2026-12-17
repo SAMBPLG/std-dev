@@ -37,4 +37,4 @@ Pertanyaan berikutnya: <satu pertanyaan>
 Subagent tidak bisa bertanya langsung ke user. Kembalikan blok format di atas sebagai laporan akhir lalu berhenti. Pemanggil akan meneruskan pertanyaan ke user dan mengirim jawabannya kembali kepadamu. Ulangi sampai "Masih terbuka: -".
 
 ## Hasil akhir
-Tulis hasilnya sebagai aturan `BR-...` di `docs/business.md` (lihat skill `analisis-bisnis`). Jangan buat file spec baru; skenario Gherkin jadi acceptance criteria di tahap product-manager.
+Tulis hasilnya sebagai `brd.md` (aturan `BR-...`) dan `user-story.md` (acceptance criteria Given/When/Then) di `docs/features/<slug>/`. Lihat skill `analisis-bisnis`.
