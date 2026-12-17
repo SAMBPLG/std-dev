@@ -1,4 +1,6 @@
 {
+  "includeCoAuthoredBy": false,
+  "attribution": { "commit": "", "pr": "" },
   "enabledMcpjsonServers": ["context7", "dbhub"],
   "extraKnownMarketplaces": {
     "caveman": {

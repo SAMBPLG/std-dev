@@ -32,6 +32,7 @@ Baca section modul yang relevan sebelum mengubah kode. Jangan baca seluruh file 
 ## Konvensi
 
 - Bahasa pesan commit dan PR: Indonesia, format conventional commit (`feat`, `fix`, `hotfix`, `docs`, `chore`, `refactor`, `test`).
+- Commit dan PR tanpa `Co-Authored-By` atau atribusi Claude.
 - Nama branch: `<type>/<slug-kebab-case>`.
 - Jangan pernah commit `.env`, kredensial, atau key.
 - Jangan `git push --force`.

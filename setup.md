@@ -84,7 +84,7 @@ Kalau repo besar, delegasikan penelusuran per modul ke subagent (misalnya Explor
 | File | Kalau belum ada | Kalau sudah ada |
 |---|---|---|
 | `.claude/commands/*`, `.claude/agents/*`, `.claude/skills/*` | Salin | Jangan timpa. Tampilkan diff, tanya: pakai versi template / pertahankan punya project / gabung manual |
-| `.claude/settings.json` | Salin lalu sesuaikan (langkah 4) | Merge JSON: gabungkan isi array `allow`/`ask`/`deny` dan `enabledMcpjsonServers` tanpa duplikat, gabungkan key `extraKnownMarketplaces` dan `enabledPlugins`, pertahankan semua key yang sudah ada |
+| `.claude/settings.json` | Salin lalu sesuaikan (langkah 4) | Merge JSON: gabungkan isi array `allow`/`ask`/`deny` dan `enabledMcpjsonServers` tanpa duplikat, gabungkan key `extraKnownMarketplaces` dan `enabledPlugins`, set `includeCoAuthoredBy` dan `attribution` sesuai template, pertahankan semua key yang sudah ada |
 | `.mcp.json` | Salin | Merge: tambahkan server yang belum ada di `mcpServers`, jangan ubah server yang sudah ada |
 | `dbhub.toml` | Salin lalu sesuaikan (langkah 4, butir DBHub) | Jangan timpa. Tampilkan diff dan tanya |
 | `.env.example` | Salin | Tambahkan baris yang belum ada |

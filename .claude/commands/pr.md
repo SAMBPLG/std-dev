@@ -34,6 +34,7 @@ Deskripsi dari user: $ARGUMENTS
 ### 3. Commit & push
 - Jangan commit file rahasia (`.env`, kredensial).
 - Pesan commit conventional commit dalam Bahasa Indonesia, sama dengan type branch.
+- Tanpa baris `Co-Authored-By` dan tanpa atribusi Claude, baik di commit maupun deskripsi PR.
 - `git push -u origin <branch>`. Jangan pernah `--force`.
 
 ### 4. Buat PR

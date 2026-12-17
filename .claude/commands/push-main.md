@@ -27,6 +27,7 @@ Catatan dari user: $ARGUMENTS
 ### 3. Commit
 - Jangan commit file rahasia (`.env`, kredensial).
 - Pesan conventional commit dalam Bahasa Indonesia: `<type>: <ringkasan>`.
+- Tanpa baris `Co-Authored-By` dan tanpa atribusi Claude.
 
 ### 4. Sinkronkan dan verifikasi (setelah commit, working tree sudah bersih)
 - Jalankan `git pull --rebase`. Kalau ada konflik, berhenti dan beri tahu user.
