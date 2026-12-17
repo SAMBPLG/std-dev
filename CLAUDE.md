@@ -4,7 +4,7 @@
 
 ## Perintah
 
-Command di `.claude/commands/` dan agent `tester` membaca bagian ini. Isi dengan perintah yang benar.
+Command di `.claude/commands/` dan agent di `.claude/agents/` membaca bagian ini. Isi dengan perintah yang benar.
 
 | Keperluan | Perintah |
 |---|---|
@@ -41,7 +41,7 @@ Baca section modul yang relevan sebelum mengubah kode. Jangan baca seluruh file 
 
 | Situasi | Command |
 |---|---|
-| Fitur atau perubahan besar | `/fitur <deskripsi>` lalu `/pr` |
+| Fitur atau perubahan besar | `/pilot <deskripsi>` lalu `/pr` |
 | Perubahan biasa | `/pr <deskripsi>` |
 | Hanya commit lokal | `/commit` |
 | Perubahan kecil, langsung ke main | `/push-main` |

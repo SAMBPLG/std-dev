@@ -2,7 +2,7 @@
 
 Satu section per modul. Tiap aturan punya ID tetap `BR-<MODUL>-<NN>`. ID tidak dipakai ulang walaupun aturannya dihapus (tandai `[DIHAPUS]`).
 
-Dipakai oleh: `/fitur`, `/pr`, `/commit`, agent `code-reviewer`, agent `tester`.
+Dipakai oleh: `/pilot`, `/pr`, `/commit`, agent `business-analyst` (menulis), `product-manager`, `backend-engineer`, `qa-reviewer`.
 
 ## Format aturan
 

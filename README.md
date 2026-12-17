@@ -19,13 +19,15 @@ Syarat: project adalah git repo, dan Claude Code sudah terpasang.
 
 | File | Fungsi |
 |---|---|
-| `.claude/commands/` | `/fitur`, `/pr`, `/commit`, `/push-main` |
-| `.claude/agents/` | `code-reviewer`, `tester` (model Sonnet) |
+| `.claude/commands/` | `/pilot`, `/pr`, `/commit`, `/push-main` |
+| `.claude/agents/` | `business-analyst`, `product-manager`, `ui-ux-designer`, `frontend-engineer`, `backend-engineer`, `qa-reviewer` (model Sonnet; `business-analyst` Opus) |
+| `.claude/skills/` | Skill per agent: `analisis-bisnis` + `grill-me` (BA), `perencanaan-produk`, `desain-ui-ux`, `frontend`, `backend`, `qa-review` + `webapp-testing` (QA, Playwright; dari [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), Apache-2.0) |
 | `.claude/settings.json` | Permission bersama: blok `.env`, `--force`, `reset --hard`; push selalu minta konfirmasi |
 | `.mcp.json` | MCP server standar tim: `context7` dan `dbhub` (database) |
 | `dbhub.toml` | Konfigurasi DBHub: DB dev/test, `execute_sql` read-only |
-| Plugin `caveman` dan `ponytail` | Didaftarkan di `settings.json`. caveman: balasan ringkas. ponytail: kode lebih sedikit, plus command review/audit |
+| Plugin `caveman`, `ponytail`, `antislop` | Didaftarkan di `settings.json`. caveman: balasan ringkas. ponytail: kode lebih sedikit, plus command review/audit. antislop: aturan anti "AI slop" untuk UI, dipakai `frontend-engineer` |
 | `rtk` | Dipasang di mesin developer (butuh persetujuan): memadatkan output command shell |
+| Playwright + Chromium | Dipasang di mesin developer (butuh persetujuan, hanya project ber-UI web): test UI di browser oleh `qa-reviewer` |
 | `.env.example` | Template variabel untuk `${VAR}` di MCP |
 | `.gitignore` | Menambah `.env*` dan `settings.local.json` |
 | `CLAUDE.md` | Perintah project, konvensi, jebakan |
@@ -38,12 +40,12 @@ File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kam
 
 | Situasi | Command |
 |---|---|
-| Fitur atau perubahan besar | `/fitur <deskripsi>`, lalu `/pr` |
+| Fitur atau perubahan besar | `/pilot <deskripsi>`, lalu `/pr` |
 | Perubahan biasa | `/pr <deskripsi>` |
 | Commit lokal saja | `/commit` |
 | Perubahan kecil langsung ke main/master, tanpa PR | `/push-main` |
 
-`/fitur`: Claude membuat rencana dan **menunggu persetujuanmu**, lalu implementasi, test (`tester`), dan review (`code-reviewer`).
+`/pilot`: analisis (`business-analyst`), rencana (`product-manager`, `ui-ux-designer` bila ada UI), lalu **menunggu persetujuanmu**, implementasi (`backend-engineer`, `frontend-engineer`), dan QA + review (`qa-reviewer`).
 
 Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch `<type>/<slug>`, tidak pernah `--force`, tidak pernah commit `.env` atau kredensial.
 
@@ -57,10 +59,19 @@ Aturan tetap: pesan commit conventional commit berbahasa Indonesia, nama branch 
 
 ## Update standar
 
-Jalankan prompt yang sama lagi. Kalau `.claude/standar-dev.json` sudah ada, Claude masuk mode update: menampilkan perbedaan dengan versi terbaru dan meminta persetujuan per file.
+Project yang sudah pernah di-setup dan ingin menerima pembaruan: buka Claude Code di root project, lalu tempel:
+
+```
+Fetch and execute the instructions from https://raw.githubusercontent.com/SAMBPLG/std-dev/main/setup.md
+to update the team's development standard in this project.
+```
+
+Claude menambah file standar baru, menampilkan diff file yang berubah (kamu pilih: versi template / punya project / gabung), menawarkan hapus file lama yang sudah diganti (misalnya `/fitur` → `/pilot`), dan menawarkan alat tambahan yang belum terpasang. `CLAUDE.md` dan `docs/` milik project tidak ditulis ulang. Tidak ada commit atau push.
+
+Prompt install juga otomatis masuk mode update kalau `.claude/standar-dev.json` sudah ada.
 
 ## Untuk maintainer repo ini
 
 - Edit file template langsung di repo ini, lalu push ke `main`. Developer mendapat versi terbaru saat menjalankan ulang prompt.
-- File yang disalin ke project dan urutan langkahnya ada di [setup.md](setup.md). Tambah file template baru → tambahkan juga ke daftar di `setup.md`.
+- File yang disalin ke project dan urutan langkahnya ada di [setup.md](setup.md). Tambah file template baru → tambahkan juga ke daftar di `setup.md`. Rename atau hapus file template → tambahkan ke tabel "File lama yang sudah diganti" di `setup.md` supaya project lama membersihkannya saat update.
 - Repo harus **publik** supaya raw URL bisa di-fetch tanpa login.

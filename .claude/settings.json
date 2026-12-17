@@ -6,11 +6,15 @@
     },
     "ponytail": {
       "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+    },
+    "anti-slop": {
+      "source": { "source": "github", "repo": "miqdadbadjuber/anti-slop" }
     }
   },
   "enabledPlugins": {
     "caveman@caveman": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "antislop@anti-slop": true
   },
   "permissions": {
     "allow": [

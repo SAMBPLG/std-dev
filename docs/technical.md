@@ -2,7 +2,7 @@
 
 Satu section per modul. Update kalau struktur, tabel, service, atau integrasi berubah. Jangan catat detail yang sudah jelas dari kode.
 
-Dipakai oleh: `/fitur`, `/pr`, agent `code-reviewer`, agent `tester`.
+Dipakai oleh: `/pilot`, `/pr`, semua agent di `.claude/agents/`.
 
 ## Peta modul
 
