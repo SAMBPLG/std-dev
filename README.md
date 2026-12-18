@@ -25,7 +25,7 @@ Syarat: Claude Code sudah terpasang. Git repo tidak wajib.
 
 | File | Fungsi |
 |---|---|
-| `.claude/commands/` | `/pilot`, `/create-scenario-test`, `/pilot-dev`, `/pr`, `/commit`, `/push-main` |
+| `.claude/commands/` | `/pilot`, `/create-scenario-test`, `/pilot-dev`, `/pr`, `/commit`, `/push-main`, `/test` |
 | `.claude/agents/` | `business-analyst`, `product-manager`, `ui-ux-designer`, `frontend-engineer`, `backend-engineer`, `qa-reviewer` (model Sonnet; `business-analyst` Opus) |
 | `.claude/skills/` | Skill per agent: `analisis-bisnis` + `grill-me` (BA), `perencanaan-produk`, `desain-ui-ux`, `frontend`, `backend`, `scenario-test`, `qa-review` + `webapp-testing` (QA, Playwright; dari [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), Apache-2.0) |
 | `.claude/settings.json` | Permission bersama: blok `.env`, `--force`, `reset --hard`; push selalu minta konfirmasi |
@@ -50,6 +50,7 @@ File yang sudah ada **tidak ditimpa**. Yang bentrok ditampilkan diff-nya dan kam
 | Perubahan biasa | `/pr <deskripsi>` |
 | Commit lokal saja | `/commit` |
 | Perubahan kecil langsung ke main/master, tanpa PR | `/push-main` |
+| Jalankan test dan buat laporan tes (`test-report-<fitur>.md`) | `/test <fitur>` |
 
 ## Workflow fitur
 

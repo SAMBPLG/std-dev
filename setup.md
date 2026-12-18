@@ -43,6 +43,7 @@ https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/create-s
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pilot-dev.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/pr.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/push-main.md
+https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/commands/test.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/business-analyst.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/product-manager.md
 https://raw.githubusercontent.com/SAMBPLG/std-dev/main/.claude/agents/ui-ux-designer.md

@@ -52,6 +52,7 @@ Baca section modul atau fitur yang relevan sebelum mengubah kode (cari ID atau n
 | Perubahan biasa | `/pr <deskripsi>` |
 | Hanya commit lokal | `/commit` |
 | Perubahan kecil, langsung ke main | `/push-main` |
+| Jalankan test + laporan tes `.md` | `/test <fitur>` |
 
 ## Jebakan
 
