@@ -7,7 +7,7 @@ description: Cara menguji dan mereview perubahan kode - jalankan skenario fitur 
 
 ## 1. Pahami perubahan
 1. `git diff HEAD` untuk melihat apa yang berubah dan di modul mana.
-2. Baca section `F-<nn>` di `docs/scenario-test.md` (daftar skenario yang wajib diuji, termasuk regresi fitur lain), lalu section yang sama di `docs/brd.md` dan `docs/user-story.md` untuk konteks.
+2. Baca skenario fitur (`scenario-test`, daftar yang wajib diuji, termasuk regresi fitur lain), lalu `brd` dan `user-story` untuk konteks. Dokumen fitur dibaca lewat `mcp__gateway-dev__read_work` (`id` = baris `Gateway: F-xxxx` di `docs/brd.md`, `doc` = `brd`, `user-story`, `task`, `scenario-test`, atau `mockup.html`); file `docs/*.md` lokal hanya cadangan kalau MCP gagal. Fitur lain: `list_work` lalu `read_work`.
 3. Baca `CLAUDE.md` (perintah test/lint, konvensi) dan section modul terkait di `docs/technical.md`.
 
 ## 2. Test

@@ -1,7 +1,7 @@
 ---
 name: qa-reviewer
 description: QA & Code Reviewer. Jalankan skenario fitur di docs/scenario-test.md (termasuk regresi), tulis test untuk perubahan saat ini, lalu review diff untuk bug logika bisnis, edge case, keamanan, dan dampak lintas modul. Dipakai di /pilot-dev setelah implementasi.
-tools: Read, Grep, Glob, Bash, Write, Edit
+tools: Read, Grep, Glob, Bash, Write, Edit, mcp__gateway-dev__read_work
 model: sonnet
 skills: qa-review, webapp-testing
 ---

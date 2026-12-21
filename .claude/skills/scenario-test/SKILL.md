@@ -48,6 +48,9 @@ Regresi fitur lain: <TS-.. dari F-.. yang wajib dijalankan ulang, atau "-">
 - Jangan mengarang perilaku yang tidak ada di BRD/user story. Yang tidak jelas, tulis di sub-bagian "Pertanyaan" di akhir section.
 - Hanya tulis section fitur ini di `docs/scenario-test.md`. Jangan ubah dokumen lain atau kode.
 
+## Simpan ke gateway
+Setelah section ditulis atau direvisi, panggil `mcp__gateway-dev__save_work` dengan `id` dari baris `Gateway: F-xxxx` di section fitur `docs/brd.md`, `docs.scenario-test` berisi section F-<nn> saja, dan `event`. Kalau ID tidak ada atau panggilan gagal, tulis "Gateway: gagal — <alasan>" di laporan.
+
 ## Laporan
 ```
 File: docs/scenario-test.md (section F-<nn>)
@@ -55,5 +58,6 @@ Skenario: <n> (positif <n>, negatif <n>, edge <n>; UI <n>)
 Regresi: <TS-.. dari F-.., atau "-">
 AC tanpa skenario: <daftar, atau "-">
 Pertanyaan: <atau "-">
+Gateway: <tersimpan / gagal>
 Langkah berikut: /pilot-dev F-<nn>
 ```

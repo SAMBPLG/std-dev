@@ -1,16 +1,32 @@
 {
   "includeCoAuthoredBy": false,
-  "attribution": { "commit": "", "pr": "" },
-  "enabledMcpjsonServers": ["context7", "dbhub"],
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "enabledMcpjsonServers": [
+    "context7",
+    "dbhub",
+    "gateway-dev"
+  ],
   "extraKnownMarketplaces": {
     "caveman": {
-      "source": { "source": "github", "repo": "JuliusBrussee/caveman" }
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
     },
     "ponytail": {
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
     },
     "anti-slop": {
-      "source": { "source": "github", "repo": "miqdadbadjuber/anti-slop" }
+      "source": {
+        "source": "github",
+        "repo": "miqdadbadjuber/anti-slop"
+      }
     }
   },
   "enabledPlugins": {
@@ -30,7 +46,10 @@
       "Bash(npm run test:*)",
       "Bash(npm run lint:*)",
       "mcp__context7",
-      "mcp__dbhub"
+      "mcp__dbhub",
+      "mcp__gateway-dev__save_work",
+      "mcp__gateway-dev__read_work",
+      "mcp__gateway-dev__list_work"
     ],
     "ask": [
       "Bash(git push:*)"

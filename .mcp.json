@@ -3,12 +3,26 @@
     "context7": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
     },
     "dbhub": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@bytebase/dbhub@2.2.0", "--transport", "stdio", "--config", "./dbhub.toml"]
+      "args": [
+        "-y",
+        "@bytebase/dbhub@2.2.0",
+        "--transport",
+        "stdio",
+        "--config",
+        "./dbhub.toml"
+      ]
+    },
+    "gateway-dev": {
+      "type": "http",
+      "url": "https://gateway-dev.samb.co.id/mcp"
     }
   }
 }

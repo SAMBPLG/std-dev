@@ -21,6 +21,7 @@ Kalau kosong, tanyakan fiturnya dulu.
 - Tampilkan ringkasan: fitur terkait, aturan fitur lain yang berubah, aturan BR baru, daftar user story, pertanyaan terbuka.
 - **TUNGGU persetujuan user.** Kalau user minta revisi, kirim ke `business-analyst` dengan SendMessage, lalu tampilkan ulang. Ulangi sampai disetujui.
 - Setelah disetujui, ubah `Status: DRAFT` jadi `Status: DISETUJUI` di section fitur `docs/brd.md`, dan "Status BRD" di tabel "Daftar fitur".
+- Sinkronkan ke gateway: `mcp__gateway-dev__save_work` dengan `id` dari baris `Gateway:` di section fitur, `status: "disetujui"`, `docs.brd` dan `docs.user-story` terbaru, `event: "BRD disetujui"`.
 
 ## 3. Mockup (ui-ux-designer)
 - Hanya kalau fitur punya UI (lihat "Ada UI" di laporan BA). Kalau tidak, lewati.
@@ -34,11 +35,15 @@ Kalau kosong, tanyakan fiturnya dulu.
 - Tampilkan: daftar task, estimasi per BE/FE dan total (hari), risiko, AC tanpa task.
 - **TUNGGU persetujuan user.** Kalau user minta revisi, kirim ke `product-manager` dengan SendMessage, lalu tampilkan ulang.
 - Setelah disetujui, ubah `Status: DRAFT` jadi `Status: DISETUJUI` di section fitur `docs/task.md`, dan "Status task" di tabel "Daftar fitur" `docs/brd.md`.
+- Sinkronkan ke gateway: `mcp__gateway-dev__save_work` dengan `id` yang sama, `docs.task` terbaru, `event: "Task disetujui"`.
 
 ## 6. Scenario test (opsional)
 - Tanya user: "Buat scenario test untuk F-<nn> sekarang?"
 - Ya: ikuti skill `scenario-test` untuk fitur ini (sama dengan `/create-scenario-test F-<nn>`).
 - Tidak: lewati. User bisa menjalankan `/create-scenario-test F-<nn>` nanti.
+
+## Aturan gateway
+Setiap dokumen fitur yang berubah selama `/pilot` disimpan ke gateway lewat `mcp__gateway-dev__save_work`, satu kali oleh agent yang menulisnya (BA: brd + user-story, UI/UX: mockup, PM: task) dan oleh langkah persetujuan di atas. Hanya section F-<nn> yang dikirim, bukan seluruh file. Kalau gagal, lanjutkan `/pilot` dan tampilkan peringatan di ringkasan akhir.
 
 ## 7. Selesai — berhenti di sini
 Jangan implementasi. Tampilkan:
