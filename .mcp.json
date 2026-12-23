@@ -20,9 +20,12 @@
         "./dbhub.toml"
       ]
     },
-    "gateway-dev": {
+    "samb-mcp": {
       "type": "http",
-      "url": "https://gateway-dev.samb.co.id/mcp"
+      "url": "https://gateway-dev.samb.co.id/mcp",
+      "headers": {
+        "x-api-key": "${SAMB_MCP_API_KEY}"
+      }
     }
   }
 }

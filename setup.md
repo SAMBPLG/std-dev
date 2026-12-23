@@ -29,8 +29,8 @@ Prinsip: **jangan menimpa pekerjaan yang sudah ada**, jangan mengarang isi, jang
 - Ambil file template satu per satu dengan fetch, memakai URL lengkap di daftar langkah 1. Jangan menulis file sementara di dalam project. Kalau ada file yang gagal di-fetch (404/jaringan), berhenti dan laporkan file mana, jangan lanjut setengah-setengah.
 - Kalau tool fetch tidak tersedia atau gagal, ambil file dengan `curl -fsSL <URL>`. Jangan simpan ke file sementara di dalam project.
 - Tentukan mode:
-  - **Update**: `.claude/standar-dev.json` sudah ada, atau prompt developer secara eksplisit meminta update. Ikuti section **Mode update** di bawah, bukan langkah 1–7.
-  - **Install**: selain itu (prompt "set up or update" tanpa `.claude/standar-dev.json` berarti install). Ikuti langkah 1–7. Kalau prompt meminta update tapi `.claude/standar-dev.json` dan file standar (misalnya `.claude/commands/commit.md`) tidak ada, beri tahu developer bahwa project belum pernah di-setup, lalu tanya apakah mau install.
+  - **Update**: `.claude/standar-dev.json` sudah ada, atau prompt developer secara eksplisit meminta update. Ikuti section **Mode update** di bawah, bukan langkah 1–8.
+  - **Install**: selain itu (prompt "set up or update" tanpa `.claude/standar-dev.json` berarti install). Ikuti langkah 1–8. Kalau prompt meminta update tapi `.claude/standar-dev.json` dan file standar (misalnya `.claude/commands/commit.md`) tidak ada, beri tahu developer bahwa project belum pernah di-setup, lalu tanya apakah mau install.
 
 ## 1. Daftar file template
 
@@ -164,14 +164,31 @@ Lima alat pihak ketiga. Pasang hanya setelah developer menyetujui, dan jalankan 
 
 Kalau developer menolak sebuah alat, lewati dan catat di laporan. Jangan memaksa.
 
-## 6. Verifikasi
+## 6. Kredensial samb-mcp
+
+Server `samb-mcp` di `.mcp.json` memakai header `x-api-key` dari variabel `SAMB_MCP_API_KEY`. Tanpa key, `/pilot` dan `/pilot-dev` tidak bisa menyimpan atau membaca dokumen fitur. Langkah ini berlaku di install dan update, tidak di lingkungan chat.
+
+1. **Cek dulu, tanpa menampilkan nilainya**: key dianggap sudah ada kalau variabel `SAMB_MCP_API_KEY` sudah ter-export di shell (`test -n "$SAMB_MCP_API_KEY"`) atau `.claude/settings.local.json` sudah punya `env.SAMB_MCP_API_KEY`. Kalau sudah ada, lewati langkah ini.
+2. **Tanya developer** di chat, satu pesan, persis maksudnya:
+   > Masukkan nilai `SAMB_MCP_API_KEY` (API key untuk MCP `samb-mcp`). Key disimpan hanya di `.claude/settings.local.json` di mesin ini dan tidak ikut di-commit. Ketik "lewati" kalau belum punya.
+
+   Tunggu jawabannya. Jangan menebak atau mengarang key.
+3. **Kalau developer mengirim key**:
+   - Pastikan `.gitignore` memuat `.claude/settings.local.json`. Kalau belum, tambahkan dulu sebelum menulis key.
+   - Tulis key ke `.claude/settings.local.json` di `env.SAMB_MCP_API_KEY`. Kalau file sudah ada, merge JSON dan pertahankan semua key lain (misalnya `enabledMcpjsonServers`). Pakai Write/Edit, bukan perintah shell yang membawa key di command line.
+   - Jangan menulis key di file lain (`.mcp.json`, `.env.example`, `CLAUDE.md`, `docs/`), dan jangan mengulang nilainya di balasan atau laporan. Cukup tulis "tersimpan".
+4. **Kalau developer menjawab "lewati"**: jangan menulis apa pun, catat di laporan. Beri tahu cara manualnya: `export SAMB_MCP_API_KEY="<key>"` di shell sebelum menjalankan `claude`, atau jalankan lagi prompt setup yang sama nanti.
+5. Ingatkan developer me-restart Claude Code, lalu cek `/mcp` bahwa `samb-mcp` berstatus connected.
+
+## 7. Verifikasi
 
 - `.claude/settings.json` dan `.mcp.json` valid JSON.
 - Tidak ada secret atau nilai asli di `.env.example` dan `.mcp.json`.
+- Kalau key disimpan di langkah 6: `.claude/settings.local.json` valid JSON, tercakup di `.gitignore` (`git check-ignore .claude/settings.local.json`), dan nilai key tidak muncul di file lain.
 - `git status` menunjukkan hanya file standar yang berubah/baru.
 - Jangan menjalankan `git add`, `git commit`, atau `git push`.
 
-## 7. Laporan ke developer
+## 8. Laporan ke developer
 
 Singkat, format ini:
 ```
@@ -179,12 +196,13 @@ Terpasang: <daftar file baru>
 Digabung:  <file yang di-merge, dan apa yang ditambah>
 Dilewati:  <file yang sudah ada dan dipertahankan>
 Alat tambahan: <caveman, ponytail, antislop, rtk, Playwright: terpasang / sudah ada / ditolak>
+Kredensial samb-mcp: <tersimpan di .claude/settings.local.json / sudah ada / dilewati (jangan tulis nilainya)>
 Perlu diisi manual: <placeholder/bagian yang belum bisa dipastikan>
 Langkah berikut:
 1. Periksa perubahan dengan git diff, lalu jalankan /commit atau /pr.
 2. Restart Claude Code supaya command, agent, dan settings terbaca.
-3. Jalankan /mcp dan setujui server dari .mcp.json setelah diperiksa.
-4. Export variabel dari .env ke shell sebelum menjalankan claude (lihat section MCP di docs/technical.md).
+3. Jalankan /mcp dan setujui server dari .mcp.json setelah diperiksa. Pastikan samb-mcp berstatus connected.
+4. Export variabel dari .env ke shell sebelum menjalankan claude (lihat section MCP di docs/technical.md). SAMB_MCP_API_KEY tidak perlu di-export kalau sudah disimpan di .claude/settings.local.json.
 ```
 
 ## Mode update
@@ -192,19 +210,49 @@ Langkah berikut:
 Project sudah pernah di-setup dan ingin menerima perubahan standar terbaru. Isi yang sudah disesuaikan project (`CLAUDE.md`, `docs/`, perintah di `settings.json`) **dipertahankan**; yang diperbarui hanya bagian standar.
 
 1. **Fetch** semua file di daftar langkah 1. Aturan fetch di langkah 0 tetap berlaku.
-2. **File baru** (ada di template, belum ada di project): pasang dengan aturan "Kalau belum ada" di langkah 3. Untuk `settings.json`/`.mcp.json` yang sudah ada, pakai aturan merge.
-3. **File berbeda** (ada di keduanya, isi beda): tampilkan diff per file, lalu tanya: pakai versi template / pertahankan punya project / gabung manual. Kelompokkan file yang hanya beda kecil supaya developer tidak ditanya puluhan kali. Untuk `settings.json`, entri `Bash(...)` yang sudah disesuaikan project (langkah 4 butir 2) tetap dipertahankan.
-4. **Dokumen fitur per folder** (`docs/features/<slug>/` dari versi sebelumnya): standar sekarang memakai satu file per jenis di `docs/` dengan section `## F-<nn> — <nama>` per fitur. Tunjukkan folder yang ada, lalu tawarkan migrasi. Kalau setuju:
+2. **Migrasi samb-mcp**: kalau `.mcp.json`, `.claude/settings.json`, `.claude/settings.local.json`, atau file di `.claude/` project masih memuat nama lama `gateway-dev`, kerjakan section **Migrasi ke samb-mcp** di bawah lebih dulu, sebelum langkah 3 dst, supaya diff tidak penuh perubahan nama.
+3. **File baru** (ada di template, belum ada di project): pasang dengan aturan "Kalau belum ada" di langkah 3. Untuk `settings.json`/`.mcp.json` yang sudah ada, pakai aturan merge.
+4. **File berbeda** (ada di keduanya, isi beda): tampilkan diff per file, lalu tanya: pakai versi template / pertahankan punya project / gabung manual. Kelompokkan file yang hanya beda kecil supaya developer tidak ditanya puluhan kali. Untuk `settings.json`, entri `Bash(...)` yang sudah disesuaikan project (langkah 4 butir 2) tetap dipertahankan.
+5. **Dokumen fitur per folder** (`docs/features/<slug>/` dari versi sebelumnya): standar sekarang memakai satu file per jenis di `docs/` dengan section `## F-<nn> — <nama>` per fitur. Tunjukkan folder yang ada, lalu tawarkan migrasi. Kalau setuju:
    - Beri tiap folder ID `F-<nn>` berurutan (urut tanggal commit pertama folder, kalau git ada).
    - Pindahkan isi tiap file jadi section fitur di `docs/brd.md`, `docs/user-story.md`, `docs/mockup.html`, `docs/task.md`, `docs/scenario-test.md`. Isi dan status tidak diubah, hanya heading-nya disesuaikan.
    - Buat tabel "Daftar fitur" di atas `docs/brd.md`.
    - ID `US`, `AC`, `T`, `TS` yang bentrok antar fitur: beri nomor baru dan ganti semua rujukannya di dokumen. ID `BR` tidak diubah.
    - Hapus folder lama hanya setelah developer memeriksa hasilnya dan setuju.
-5. **File lama** (tabel di bawah): tunjukkan file lama dan penggantinya, lalu tanya apakah dihapus. Jangan hapus tanpa persetujuan. Kalau isinya sudah diubah project, tunjukkan bagian yang diubah supaya bisa dipindah ke file pengganti dulu.
-6. **Referensi lama**: cari nama lama di tabel (misalnya `/fitur`, `tester`, `code-reviewer`, `business.md`) di `CLAUDE.md`, `docs/`, dan `.claude/`. Tawarkan penggantian ke nama baru; ubah hanya baris yang menyebut nama itu. Section "Dokumentasi" dan baris `/pilot` di "Alur kerja" pada `CLAUDE.md` project: tampilkan diff dengan versi template dan tawarkan penggantian, karena alur `/pilot` → `/create-scenario-test` → `/pilot-dev` dan folder dokumen fitur di `docs/brd.md` dkk. baru ada di versi ini.
-7. **Jangan** jalankan ulang langkah 2 dan 4 (pelajari project, isi `CLAUDE.md`/`docs/`). Pengecualian: section `CLAUDE.md` yang belum ada, tambahkan seperti aturan langkah 3.
-8. **Alat tambahan**: jalankan langkah 5 hanya untuk alat yang belum terpasang. Alat yang dulu ditolak developer: tanya sekali lagi, kalau ditolak lagi lewati.
-9. **Verifikasi** seperti langkah 6, lalu perbarui `updatedAt` di `.claude/standar-dev.json` (buat file itu kalau belum ada, dengan `installedAt` diisi "unknown").
+6. **File lama** (tabel di bawah): tunjukkan file lama dan penggantinya, lalu tanya apakah dihapus. Jangan hapus tanpa persetujuan. Kalau isinya sudah diubah project, tunjukkan bagian yang diubah supaya bisa dipindah ke file pengganti dulu.
+7. **Referensi lama**: cari nama lama di tabel (misalnya `/fitur`, `tester`, `code-reviewer`, `business.md`) di `CLAUDE.md`, `docs/`, dan `.claude/`. Tawarkan penggantian ke nama baru; ubah hanya baris yang menyebut nama itu. Section "Dokumentasi" dan baris `/pilot` di "Alur kerja" pada `CLAUDE.md` project: tampilkan diff dengan versi template dan tawarkan penggantian, karena alur `/pilot` → `/create-scenario-test` → `/pilot-dev` dan folder dokumen fitur di `docs/brd.md` dkk. baru ada di versi ini.
+8. **Jangan** jalankan ulang langkah 2 dan 4 (pelajari project, isi `CLAUDE.md`/`docs/`). Pengecualian: section `CLAUDE.md` yang belum ada, tambahkan seperti aturan langkah 3.
+9. **Alat tambahan**: jalankan langkah 5 hanya untuk alat yang belum terpasang. Alat yang dulu ditolak developer: tanya sekali lagi, kalau ditolak lagi lewati. Setelah itu jalankan langkah 6 (kredensial samb-mcp), yang otomatis dilewati kalau key sudah ada.
+10. **Sinkron dokumen fitur**: jalankan section **Sinkron dokumen fitur yang belum tersimpan** di bawah. Dokumen yang sudah ada tidak dibuat ulang, hanya dikirim.
+11. **Verifikasi** seperti langkah 7, lalu perbarui `updatedAt` di `.claude/standar-dev.json` (buat file itu kalau belum ada, dengan `installedAt` diisi "unknown").
+
+### Migrasi ke samb-mcp
+
+Untuk project yang dipasang sebelum server MCP diganti nama dari `gateway-dev` ke `samb-mcp` dan diberi API key. Aturan "jangan ubah server yang sudah ada" di langkah 3 **tidak berlaku** untuk entri ini. Tampilkan ringkasan perubahan, minta persetujuan sekali, lalu:
+
+1. `.mcp.json`: ganti key `gateway-dev` di `mcpServers` jadi `samb-mcp`, dan samakan isinya dengan template (URL sama, tambah `headers.x-api-key` = `${SAMB_MCP_API_KEY}`). Server lain tidak diubah.
+2. `.claude/settings.json` dan `.claude/settings.local.json`: di `enabledMcpjsonServers` ganti `gateway-dev` jadi `samb-mcp` (tanpa duplikat). Di `permissions.allow` ganti awalan `mcp__gateway-dev__` jadi `mcp__samb-mcp__`.
+3. File project di `.claude/` yang menyebut `mcp__gateway-dev__` (`commands`, `agents`, `skills`) dan `docs/technical.md`: ganti ke `mcp__samb-mcp__` / `samb-mcp` hanya pada baris yang menyebutnya. Kalau file itu sama dengan versi template lama, cukup diganti dengan versi template baru.
+4. Pastikan tidak ada `gateway-dev` tersisa sebagai nama server atau awalan tool. URL `https://gateway-dev.samb.co.id/mcp` tetap, itu alamat server.
+5. Lanjut ke langkah 6 (kredensial) untuk meminta key.
+
+### Sinkron dokumen fitur yang belum tersimpan
+
+Dokumen `/pilot` yang sudah dibuat tapi belum sempat tersimpan ke server (misalnya karena MCP belum tersambung atau belum ada key) **tidak dibuat ulang dan `/pilot` tidak diulang dari awal**. Isinya hanya dikirim.
+
+1. **Cari yang belum tersimpan**: baca tabel "Daftar fitur" di `docs/brd.md`. Fitur dianggap belum tersimpan kalau section `## F-<nn>` di `docs/brd.md` tidak punya baris `Gateway: F-xxxx`, atau barisnya `Gateway: gagal ...`. Kalau tidak ada, tulis "Sinkron: tidak ada yang tertunda" dan selesai.
+2. **Cek koneksi**: tool `mcp__samb-mcp__save_work` harus tersedia di sesi ini. Kalau tidak (server baru dikonfigurasi atau key baru disimpan di langkah 6, Claude Code belum di-restart), jangan memaksa. Tampilkan daftar fitur yang tertunda, lalu pesan ini:
+   > Dokumen F-<nn>, F-<mm> belum tersimpan ke samb-mcp. Restart Claude Code, pastikan `/mcp` menunjukkan `samb-mcp` connected, lalu tempel prompt setup yang sama sekali lagi. Dokumen tidak akan dibuat ulang, hanya dikirim.
+
+   Prompt yang sama, dijalankan lagi, masuk mode update. File standar sudah sama dengan template dan key sudah ada, jadi yang tersisa hanya langkah ini.
+3. **Kalau tool tersedia**, kirim per fitur dengan `mcp__samb-mcp__save_work`. Bagian dokumen diambil dari section F-<nn> yang sudah ada di `docs/`, **tanpa diubah**:
+   - `create: {type: "fitur", title: "<nama fitur dari tabel Daftar fitur>"}`, `summary` satu kalimat dari BRD.
+   - `docs.brd` dan `docs.user-story`: section F-<nn> saja, bukan seluruh file. `docs.task` dan `docs.scenario-test`: hanya kalau section F-<nn>-nya ada. `mockup_html`: hanya kalau fitur punya section di `docs/mockup.html`, berisi satu halaman HTML mandiri (gaya bersama + section F-<nn>).
+   - `status: "disetujui"` kalau `Status:` di section BRD `DISETUJUI`. Kalau `DRAFT`, jangan kirim `status`.
+   - `event: "Sinkron ulang setelah samb-mcp tersambung"`.
+   - Tulis ID hasilnya sebagai baris `Gateway: F-xxxx` di section fitur `docs/brd.md`, ganti baris `Gateway: gagal ...` kalau ada.
+4. Kalau satu fitur gagal, catat "Gateway: gagal — <pesan>" dan lanjut ke fitur berikutnya. Fitur yang sudah punya `Gateway: F-xxxx` tidak dikirim ulang kecuali developer memintanya.
+5. Setelah ini developer lanjut dari tahap terakhir fitur itu: `/create-scenario-test F-<nn>` kalau belum ada skenario, atau `/pilot-dev F-<nn>`. Jangan menjalankan perintah itu otomatis.
 
 ## Lingkungan chat
 
@@ -251,6 +299,9 @@ Dihapus:    <file lama yang dihapus, atau "-">
 Dimigrasi:  <docs/features/<slug>/ → F-<nn>, atau "-">
 Referensi diganti: <file: nama lama → nama baru, atau "-">
 Alat tambahan: <alat baru: terpasang / ditolak / sudah ada>
+Kredensial samb-mcp: <tersimpan / sudah ada / dilewati (jangan tulis nilainya)>
+Migrasi samb-mcp: <gateway-dev → samb-mcp di file apa saja, atau "-">
+Sinkron dokumen: <F-<nn> tersimpan (Gateway: F-xxxx) / gagal / tertunda sampai restart, atau "tidak ada yang tertunda">
 Langkah berikut:
 1. Periksa perubahan dengan git diff, lalu jalankan /commit atau /pr.
 2. Restart Claude Code supaya command, agent, dan settings terbaca.

@@ -6,7 +6,7 @@ description: Konvensi implementasi frontend - komponen, form, state, integrasi A
 # Frontend
 
 ## Sebelum menulis kode
-1. Baca task FE (`task`), AC terkait (`user-story`), mockup (`mockup.html`, termasuk "Catatan untuk FE"), dan kontrak API dari backend-engineer. Dokumen fitur dibaca lewat `mcp__gateway-dev__read_work` (`id` = baris `Gateway: F-xxxx` di `docs/brd.md`, `doc` = `brd`, `user-story`, `task`, `scenario-test`, atau `mockup.html`); file `docs/*.md` lokal hanya cadangan kalau MCP gagal. Fitur lain: `list_work` lalu `read_work`.
+1. Baca task FE (`task`), AC terkait (`user-story`), mockup (`mockup.html`, termasuk "Catatan untuk FE"), dan kontrak API dari backend-engineer. Dokumen fitur dibaca lewat `mcp__samb-mcp__read_work` (`id` = baris `Gateway: F-xxxx` di `docs/brd.md`, `doc` = `brd`, `user-story`, `task`, `scenario-test`, atau `mockup.html`); file `docs/*.md` lokal hanya cadangan kalau MCP gagal. Fitur lain: `list_work` lalu `read_work`.
 2. Baca `CLAUDE.md` (perintah lint/test, konvensi) dan section modul terkait di `docs/technical.md`.
 3. Buka 1-2 halaman/komponen serupa dan ikuti polanya: struktur folder, penamaan, cara fetch data, state management, styling.
 

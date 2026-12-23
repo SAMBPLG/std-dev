@@ -6,7 +6,7 @@ description: Konvensi implementasi backend - route/API, service, query dan migra
 # Backend
 
 ## Sebelum menulis kode
-1. Baca task BE fitur ini (`task`), aturan `BR-...` (`brd`, termasuk aturan fitur lain di modul yang sama), dan AC terkait (`user-story`). Dokumen fitur dibaca lewat `mcp__gateway-dev__read_work` (`id` = baris `Gateway: F-xxxx` di `docs/brd.md`, `doc` = `brd`, `user-story`, `task`, `scenario-test`, atau `mockup.html`); file `docs/*.md` lokal hanya cadangan kalau MCP gagal. Fitur lain: `list_work` lalu `read_work`.
+1. Baca task BE fitur ini (`task`), aturan `BR-...` (`brd`, termasuk aturan fitur lain di modul yang sama), dan AC terkait (`user-story`). Dokumen fitur dibaca lewat `mcp__samb-mcp__read_work` (`id` = baris `Gateway: F-xxxx` di `docs/brd.md`, `doc` = `brd`, `user-story`, `task`, `scenario-test`, atau `mockup.html`); file `docs/*.md` lokal hanya cadangan kalau MCP gagal. Fitur lain: `list_work` lalu `read_work`.
 2. Baca `CLAUDE.md` (perintah lint/test, konvensi) dan section modul terkait di `docs/technical.md` (tabel, relasi, integrasi).
 3. Buka 1-2 endpoint/service serupa dan ikuti polanya: layer (route → service → repository/model), error handling, format response, logging.
 4. Untuk struktur tabel, cek skema/migrasi di kode atau MCP `dbhub` (read-only, DB dev).

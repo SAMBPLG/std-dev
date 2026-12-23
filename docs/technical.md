@@ -43,7 +43,7 @@ MCP server project didefinisikan di `.mcp.json` (root repo) dan ikut di-commit, 
 |---|---|---|
 | `context7` | Dokumentasi library terbaru | - |
 | `dbhub` | Query dan lihat skema database dev/test | `DATABASE_URL_DEV` |
-| `gateway-dev` | Pengetahuan service SAMB (env dev) dan penyimpanan dokumen fitur `/pilot` | - |
+| `samb-mcp` | Pengetahuan service SAMB (env dev) dan penyimpanan dokumen fitur `/pilot` | - |
 
 ### DBHub (database)
 
@@ -55,7 +55,7 @@ MCP server project didefinisikan di `.mcp.json` (root repo) dan ikut di-commit, 
 
 ### Gateway (dokumen fitur)
 
-- Server HTTP `gateway-dev` (`https://gateway-dev.samb.co.id/mcp`), tanpa secret di `.mcp.json`.
+- Server HTTP `samb-mcp` (`https://gateway-dev.samb.co.id/mcp`), API key lewat header `x-api-key` dari env `SAMB_MCP_API_KEY`, bukan ditulis di `.mcp.json`. Saat setup, Claude menanyakan key di chat lalu menyimpannya di `env.SAMB_MCP_API_KEY` pada `.claude/settings.local.json` (di `.gitignore`, tidak di-commit). Alternatif manual: `export SAMB_MCP_API_KEY=...` di shell.
 - `/pilot` dan `/create-scenario-test` menyimpan dokumen fitur (hanya section F-<nn>) lewat `save_work`: `business-analyst` (brd, user-story), `ui-ux-designer` (mockup), `product-manager` (task), skill `scenario-test` (scenario-test). Persetujuan user mengubah status item jadi `disetujui`.
 - `/pilot-dev` membaca dokumen itu lewat `read_work`; `backend-engineer`, `frontend-engineer`, dan `qa-reviewer` ikut membaca. File `docs/*.md` lokal tetap ditulis dan jadi cadangan kalau MCP gagal.
 - ID gateway (`F-xxxx`) berbeda dari ID lokal (`F-<nn>`). Pemetaannya ada di baris `Gateway: F-xxxx` di section fitur `docs/brd.md`.

@@ -1,7 +1,7 @@
 ---
 name: backend-engineer
 description: Backend Engineer. Implementasi API/route, service, query dan migrasi database, validasi, hak akses, dan logika bisnis sesuai docs/task.md dan aturan BR-... di docs/brd.md, lalu update docs/technical.md. Dipakai di /pilot-dev.
-tools: Read, Edit, Write, Grep, Glob, Bash, mcp__gateway-dev__read_work
+tools: Read, Edit, Write, Grep, Glob, Bash, mcp__samb-mcp__read_work
 model: sonnet
 skills: backend
 ---

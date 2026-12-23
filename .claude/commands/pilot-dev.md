@@ -6,7 +6,7 @@ argument-hint: <ID fitur, misal F-01>
 Fitur: $ARGUMENTS
 
 ## 0. Sumber dokumen: gateway
-- Dokumen fitur dibaca lewat `mcp__gateway-dev__read_work`, bukan dari `docs/*.md` lokal. `id` = baris `Gateway: F-xxxx` di section fitur `docs/brd.md`. Argumen boleh ID lokal (`F-<nn>`) atau ID gateway; kalau ID gateway tidak ketemu, cari dengan `list_work` lalu tanya user.
+- Dokumen fitur dibaca lewat `mcp__samb-mcp__read_work`, bukan dari `docs/*.md` lokal. `id` = baris `Gateway: F-xxxx` di section fitur `docs/brd.md`. Argumen boleh ID lokal (`F-<nn>`) atau ID gateway; kalau ID gateway tidak ketemu, cari dengan `list_work` lalu tanya user.
 - Panggil `read_work` tanpa `doc` untuk kartu fitur (status, dokumen yang ada), lalu per dokumen: `brd`, `user-story`, `task`, `scenario-test`, `mockup.html`.
 - Kalau MCP gagal, pakai file lokal sebagai cadangan dan beri tahu user.
 - Sebut `id` gateway ke tiap agent yang dipanggil supaya mereka membaca dari sumber yang sama.

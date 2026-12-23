@@ -1,7 +1,7 @@
 ---
 name: frontend-engineer
 description: Frontend Engineer. Implementasi halaman, komponen, form, state, dan integrasi API di sisi client sesuai docs/task.md dan docs/mockup.html, lalu update docs/technical.md. Dipakai di /pilot-dev.
-tools: Read, Edit, Write, Grep, Glob, Bash, mcp__gateway-dev__read_work
+tools: Read, Edit, Write, Grep, Glob, Bash, mcp__samb-mcp__read_work
 model: sonnet
 skills: frontend, antislop:antislop, antislop:antislop-ui, antislop:antislop-human, antislop:antislop-layoutmobile
 ---
